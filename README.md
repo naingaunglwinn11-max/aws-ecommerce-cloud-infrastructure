@@ -32,3 +32,13 @@ The repo contains an independently written case study based on the archived impl
 ![Architecture and verification diagram](docs/architecture.png)
 
 [Read the implementation and verification notes](docs/technical-notes.md).
+
+## Historical configuration evidence
+
+These cropped captures come from the archived lab walkthrough. They show configuration choices at the time of the coursework.
+
+| Archive evidence | Configuration visible |
+| --- | --- |
+| [Load-balancer target group](docs/lab-target-type.png) | Instance targets for the application tier |
+| [Auto Scaling group](docs/lab-scaling-capacity.png) | Desired capacity of two, with a minimum of one and maximum of four |
+| [RDS authentication](docs/lab-database-authentication.png) | Password and IAM database authentication selected |

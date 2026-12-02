@@ -13,4 +13,4 @@ The coursework report records an internet-facing Application Load Balancer mappe
 | Scaling | Fixed desired capacity and minimum and maximum bounds | No dynamic scaling run verified |
 | Persistence and monitoring | RDS, S3, KMS, CloudWatch and CloudTrail configuration described | No recovery drill or failover verification |
 
-The publication contains a new independent diagram and summary. The original report and console images remain private. No AWS account or live platform was contacted.
+The publication contains an independent diagram and summary and three cropped console panels from the implementation report. The full report and uncropped captures remain private. No AWS account or live platform was contacted.
