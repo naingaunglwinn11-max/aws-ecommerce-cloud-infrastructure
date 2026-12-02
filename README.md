@@ -26,3 +26,9 @@ The implementation report documents configuring a VPC, two Availability Zones, p
 ## Verification
 
 The repo contains an independently written case study based on the archived implementation and design reports. No AWS resources were provisioned or contacted for this review. Historical console work is evidence of lab configuration, with no current service availability, load test results or production cost estimate asserted.
+
+## Technical walkthrough
+
+![Architecture and verification diagram](docs/architecture.png)
+
+[Read the implementation and verification notes](docs/technical-notes.md).
