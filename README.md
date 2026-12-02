@@ -42,3 +42,7 @@ These cropped captures come from the archived lab walkthrough. They show configu
 | [Load-balancer target group](docs/lab-target-type.png) | Instance targets for the application tier |
 | [Auto Scaling group](docs/lab-scaling-capacity.png) | Desired capacity of two, with a minimum of one and maximum of four |
 | [RDS authentication](docs/lab-database-authentication.png) | Password and IAM database authentication selected |
+
+## Academic report excerpts
+
+The [selected original report pages](docs/academic-report-excerpts.pdf) include the lab context, subnet planning challenges and the discussion of performance and disaster recovery. They are historical coursework evidence.
