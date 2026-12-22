@@ -8,7 +8,9 @@ Myanmar E-Mart is a three-tier, single-region, Multi-AZ e-commerce reference des
 
 **AWS · Terraform · Python · SQLite · JavaScript**
 
-[Architecture gallery](architecture/README.md) · [Engineering case study](docs/engineering.md) · [Validation and release status](docs/VALIDATION.md) · [Interactive demonstration](simulator/README.md)
+[![Engineering validation](https://github.com/naingaunglwinn11-max/aws-ecommerce-cloud-infrastructure/actions/workflows/engineering-validation.yml/badge.svg?branch=main)](https://github.com/naingaunglwinn11-max/aws-ecommerce-cloud-infrastructure/actions/workflows/engineering-validation.yml)
+
+[Quick start](docs/QUICKSTART.md) · [Architecture gallery](architecture/README.md) · [Engineering case study](docs/engineering.md) · [Validation and release status](docs/VALIDATION.md) · [Interactive demonstration](simulator/README.md)
 
 ## Project overview
 
@@ -76,6 +78,8 @@ The image above captures the earlier local simulator; the public source uses ori
 
 ## Verification and release status
 
+[Automated checks](https://github.com/naingaunglwinn11-max/aws-ecommerce-cloud-infrastructure/actions/workflows/engineering-validation.yml) run source-level checks on GitHub. The workflow does not deploy infrastructure. See [CI scope](docs/CI.md) for what is and is not tested.
+
 **Offline engineering reference. Production release remains on HOLD.**
 
 | Evidence | Recorded scope |
@@ -95,13 +99,6 @@ These suites overlap and must not be summed as unique tests or used to claim pro
 
 The project is a curated engineering reference, not an approved production application. No live AWS deployment is claimed. See the security and validation notes before using the infrastructure.
 
-## Historical coursework evidence
+## Project history
 
-The original repository began as an academic AWS e-commerce case study. The following files preserve that earlier work; they are not validation of the newer infrastructure or a live deployment.
-
-- [Original architecture](docs/architecture.png)
-- [Academic report excerpts](docs/academic-report-excerpts.pdf)
-- [Original technical notes](docs/technical-notes.md)
-- Historical lab screenshots: [database authentication](docs/lab-database-authentication.png), [scaling capacity](docs/lab-scaling-capacity.png), [target type](docs/lab-target-type.png).
-
-The previous README is retained in Git history on the existing repository.
+The original academic case study is preserved in the [historical coursework index](docs/HISTORICAL.md) and Git history. Myanmar E-Mart is the current portfolio. Earlier lab screenshots are not evidence of its deployment.
