@@ -1,0 +1,49 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Application delivery | Origin verification requires both expected host and header. Protect state and rotate values without logging them.
+  subgraph L0["Global · DNS resolution only"]
+    direction LR
+    N0_0["Browser<br/>Resolve storefront<br/>PROPOSED"]:::P
+    N0_1["Route 53<br/>Viewer aliases<br/>IMPLEMENTED"]:::I
+    N0_2["CloudFront<br/>Viewer certificate in us-east-1<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"Lookup"| N0_1 -->|"Alias"| N0_2
+  end
+  subgraph L1["Edge · policy attachment"]
+    direction LR
+    N1_0["AWS WAF<br/>Rate and managed groups<br/>IMPLEMENTED"]:::I
+    N1_1["CloudFront<br/>Static cache behaviour<br/>IMPLEMENTED"]:::I
+    N1_2["Private bucket<br/>Assets only • OAC<br/>IMPLEMENTED"]:::I
+    N1_0 -->|"Inspect"| N1_1 -->|"Signed GET"| N1_2
+  end
+  subgraph L2["Dynamic · cache disabled"]
+    direction LR
+    N2_0["Browser<br/>Session and cart<br/>PROPOSED"]:::P
+    N2_1["CloudFront<br/>Replace viewer Host<br/>IMPLEMENTED"]:::I
+    N2_2["VPC Origin<br/>Regional TLS endpoint<br/>IMPLEMENTED"]:::I
+    N2_0 -->|"HTTPS"| N2_1 -->|"Private"| N2_2
+  end
+  subgraph L3["Private application tier"]
+    direction LR
+    N3_0["VPC Origin<br/>HTTPS origin<br/>IMPLEMENTED"]:::I
+    N3_1["ALB listener<br/>Reject unmatched with 403<br/>IMPLEMENTED"]:::I
+    N3_2["Target group<br/>HTTP 80 • IMDSv2<br/>IMPLEMENTED"]:::I
+    N3_0 -->|"443"| N3_1 -->|"Match"| N3_2
+  end
+  subgraph L4["Availability · two AZs"]
+    direction LR
+    N4_0["ALB probes<br/>GET /readyz<br/>IMPLEMENTED"]:::I
+    N4_1["Healthy fleet<br/>Min 2 • desired 2 • max 4<br/>IMPLEMENTED"]:::I
+    N4_2["Target tracking<br/>Rolling refresh guardrails<br/>IMPLEMENTED"]:::I
+    N4_0 -->|"200 only"| N4_1 -->|"CPU 60%"| N4_2
+  end
+  subgraph L5["Optional DNS validation"]
+    direction LR
+    N5_0["ACM certificates<br/>Viewer and origin<br/>OPTIONAL"]:::O
+    N5_1["Route 53 DNS<br/>Approved ownership<br/>OPTIONAL"]:::O
+    N5_2["Validated ARNs<br/>External ARNs by default<br/>OPTIONAL"]:::O
+    N5_0 -->|"Records"| N5_1 -->|"Validate"| N5_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

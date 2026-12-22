@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1240" viewBox="0 0 1500 1240" role="img">
+<title>Application delivery</title><desc>Origin verification requires both expected host and header. Protect state and rotate values without logging them.</desc>
+<rect x="0" y="0" width="1500" height="1240" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1500" height="124" rx="0" fill="#112940" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="30" width="5" height="64" rx="2" fill="#ffab38" stroke="none" stroke-width="1.5"/>
+<text x="62" y="47" font-family="Arial, sans-serif" font-size="17" fill="#aecde2" font-weight="700" text-anchor="start">MYANMAR E-MART     /     AWS ARCHITECTURE     •     P7</text>
+<text x="61" y="94" font-family="Arial, sans-serif" font-size="39" fill="white" font-weight="700" text-anchor="start">Application delivery</text>
+<text x="1450" y="55" font-family="Arial, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="end">03   /   09</text>
+<text x="1450" y="91" font-family="Arial, sans-serif" font-size="18" fill="#ffc568" font-weight="700" text-anchor="end">PRODUCTION HOLD</text>
+<text x="43" y="161" font-family="Arial, sans-serif" font-size="19" fill="#152b42" font-weight="400" text-anchor="start">Origin verification requires both expected host and header. Protect state and rotate values without logging them.</text>
+<rect x="30" y="184" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="214" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">01    /    GLOBAL · DNS RESOLUTION ONLY</text>
+<rect x="52" y="229" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="244" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 246)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="255" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Browser</text>
+<text x="119" y="280" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Resolve storefront</text>
+<text x="119" y="308" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 284h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 277l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="269" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Lookup</text>
+<rect x="577" y="229" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="244" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(591 246)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="255" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Route 53</text>
+<text x="644" y="280" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Viewer aliases</text>
+<text x="644" y="308" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M931 284h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 277l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="269" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Alias</text>
+<rect x="1102" y="229" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="244" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(1116 246)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="255" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CloudFront</text>
+<text x="1169" y="280" font-family="Arial, sans-serif" font-size="14" fill="#40566a" font-weight="400" text-anchor="start">Viewer certificate in us-east-1</text>
+<text x="1169" y="308" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<rect x="30" y="350" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="380" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">02    /    EDGE · POLICY ATTACHMENT</text>
+<rect x="52" y="395" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="410" width="44" height="44" rx="7" fill="#b42d4e" stroke="none" stroke-width="1.5"/>
+<path d="M20 4 34 10V18Q34 30 20 36Q6 30 6 18V10Z M13 19 18 24 28 14" transform="translate(66 412)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="421" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">AWS WAF</text>
+<text x="119" y="446" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Rate and managed groups</text>
+<text x="119" y="474" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M406 450h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 443l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="435" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Inspect</text>
+<rect x="577" y="395" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="410" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(591 412)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="421" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CloudFront</text>
+<text x="644" y="446" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Static cache behaviour</text>
+<text x="644" y="474" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M931 450h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 443l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="435" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Signed GET</text>
+<rect x="1102" y="395" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="410" width="44" height="44" rx="7" fill="#287549" stroke="none" stroke-width="1.5"/>
+<path d="M7 8H33L29 32Q20 36 11 32Z M9 15H31 M15 23 19 27 26 20" transform="translate(1116 412)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="421" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Private bucket</text>
+<text x="1169" y="446" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Assets only • OAC</text>
+<text x="1169" y="474" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<rect x="30" y="516" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="546" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">03    /    DYNAMIC · CACHE DISABLED</text>
+<rect x="52" y="561" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="576" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 578)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="587" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Browser</text>
+<text x="119" y="612" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Session and cart</text>
+<text x="119" y="640" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 616h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 609l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="601" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">HTTPS</text>
+<rect x="577" y="561" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="576" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(591 578)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="587" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CloudFront</text>
+<text x="644" y="612" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Replace viewer Host</text>
+<text x="644" y="640" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M931 616h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 609l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="601" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Private</text>
+<rect x="1102" y="561" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="576" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(1116 578)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="587" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">VPC Origin</text>
+<text x="1169" y="612" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Regional TLS endpoint</text>
+<text x="1169" y="640" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<rect x="30" y="682" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="712" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">04    /    PRIVATE APPLICATION TIER</text>
+<rect x="52" y="727" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="742" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(66 744)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="753" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">VPC Origin</text>
+<text x="119" y="778" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">HTTPS origin</text>
+<text x="119" y="806" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M406 782h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 775l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="767" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">443</text>
+<rect x="577" y="727" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="742" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(591 744)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="753" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">ALB listener</text>
+<text x="644" y="778" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Reject unmatched with 403</text>
+<text x="644" y="806" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M931 782h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 775l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="767" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Match</text>
+<rect x="1102" y="727" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="742" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(1116 744)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="753" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Target group</text>
+<text x="1169" y="778" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">HTTP 80 • IMDSv2</text>
+<text x="1169" y="806" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<rect x="30" y="848" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="878" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">05    /    AVAILABILITY · TWO AZS</text>
+<rect x="52" y="893" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="908" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(66 910)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="919" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">ALB probes</text>
+<text x="119" y="944" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">GET /readyz</text>
+<text x="119" y="972" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M406 948h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 941l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="933" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">200 only</text>
+<rect x="577" y="893" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="908" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(591 910)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="919" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Healthy fleet</text>
+<text x="644" y="944" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Min 2 • desired 2 • max 4</text>
+<text x="644" y="972" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<path d="M931 948h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 941l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="933" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">CPU 60%</text>
+<rect x="1102" y="893" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="908" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(1116 910)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="919" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Target tracking</text>
+<text x="1169" y="944" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Rolling refresh guardrails</text>
+<text x="1169" y="972" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<rect x="30" y="1014" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="1044" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">06    /    OPTIONAL DNS VALIDATION</text>
+<rect x="52" y="1059" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="1074" width="44" height="44" rx="7" fill="#b42d4e" stroke="none" stroke-width="1.5"/>
+<path d="M20 4 34 10V18Q34 30 20 36Q6 30 6 18V10Z M13 19 18 24 28 14" transform="translate(66 1076)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="1085" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">ACM certificates</text>
+<text x="119" y="1110" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Viewer and origin</text>
+<text x="119" y="1138" font-family="Arial, sans-serif" font-size="14" fill="#964507" font-weight="700" text-anchor="start">OPTIONAL</text>
+<path d="M406 1114h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 1107l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="1099" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Records</text>
+<rect x="577" y="1059" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="1074" width="44" height="44" rx="7" fill="#7146b9" stroke="none" stroke-width="1.5"/>
+<path d="M6 20 20 6 34 20 20 34Z M6 20H34 M20 6V34" transform="translate(591 1076)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="1085" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Route 53 DNS</text>
+<text x="644" y="1110" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Approved ownership</text>
+<text x="644" y="1138" font-family="Arial, sans-serif" font-size="14" fill="#964507" font-weight="700" text-anchor="start">OPTIONAL</text>
+<path d="M931 1114h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 1107l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="1099" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Validate</text>
+<rect x="1102" y="1059" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="1074" width="44" height="44" rx="7" fill="#b42d4e" stroke="none" stroke-width="1.5"/>
+<path d="M20 4 34 10V18Q34 30 20 36Q6 30 6 18V10Z M13 19 18 24 28 14" transform="translate(1116 1076)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="1085" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Validated ARNs</text>
+<text x="1169" y="1110" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">External ARNs by default</text>
+<text x="1169" y="1138" font-family="Arial, sans-serif" font-size="14" fill="#964507" font-weight="700" text-anchor="start">OPTIONAL</text>
+<text x="42" y="1217" font-family="Arial, sans-serif" font-size="17" fill="#40566a" font-weight="400" text-anchor="start">Read each row left to right. Repeated services are shared. Labels show source or design status only.</text>
+<text x="1455" y="1217" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="700" text-anchor="end">NO LIVE VERIFICATION</text>
+</svg>

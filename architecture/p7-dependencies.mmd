@@ -1,0 +1,56 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Service dependency map | Arrows describe prerequisites and control handoffs. Independent Terraform locks do not serialise the entire release.
+  subgraph L0["Foundation to delivery"]
+    direction LR
+    N0_0["Network root<br/>VPC, subnets and groups<br/>IMPLEMENTED"]:::I
+    N0_1["Delivery root<br/>Private ALB and fleet<br/>IMPLEMENTED"]:::I
+    N0_2["EC2 identity<br/>Role name and ARN<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"Provide"| N0_1 -->|"Export"| N0_2
+  end
+  subgraph L1["Delivery to data"]
+    direction LR
+    N1_0["EC2 identity<br/>Instance profile member<br/>IMPLEMENTED"]:::I
+    N1_1["Data policy<br/>Policy on exact role<br/>IMPLEMENTED"]:::I
+    N1_2["DB and Redis<br/>Runtime IAM identities<br/>IMPLEMENTED"]:::I
+    N1_0 -->|"Attach"| N1_1 -->|"Permit"| N1_2
+  end
+  subgraph L2["Foundation to data"]
+    direction LR
+    N2_0["Application pair<br/>Workload group<br/>IMPLEMENTED"]:::I
+    N2_1["Interface endpoints<br/>Private DNS<br/>IMPLEMENTED"]:::I
+    N2_2["AWS APIs<br/>SSM and Secrets Manager<br/>IMPLEMENTED"]:::I
+    N2_0 -->|"Bind"| N2_1 -->|"Provide"| N2_2
+  end
+  subgraph L3["Notification dependency"]
+    direction LR
+    N3_0["Network topics<br/>Workload and edge<br/>IMPLEMENTED"]:::I
+    N3_1["Alarm targets<br/>Check exact ARNs<br/>IMPLEMENTED"]:::I
+    N3_2["Named responders<br/>Confirm receipt<br/>PROPOSED"]:::P
+    N3_0 -->|"Resolve"| N3_1 -->|"Deliver"| N3_2
+  end
+  subgraph L4["Runtime release · gate customer traffic"]
+    direction LR
+    N4_0["Data root<br/>Restricted runtime fields<br/>IMPLEMENTED"]:::I
+    N4_1["Release manifest<br/>Independent provenance<br/>PROPOSED"]:::P
+    N4_2["Checkout<br/>Only after access tests<br/>PROPOSED"]:::P
+    N4_0 -->|"Compare"| N4_1 -->|"Promote"| N4_2
+  end
+  subgraph L5["Telemetry delivery · private path needed"]
+    direction LR
+    N5_0["CloudWatch agent<br/>Restricted exporter<br/>PROPOSED"]:::P
+    N5_1["Approved endpoints<br/>Telemetry APIs<br/>PROPOSED"]:::P
+    N5_2["Application Signals<br/>Verified traces and SLOs<br/>PROPOSED"]:::P
+    N5_0 -->|"Requires"| N5_1 -->|"Enable"| N5_2
+  end
+  subgraph L6["Payment boundary · unresolved"]
+    direction LR
+    N6_0["Workflow<br/>No payment credentials<br/>PROPOSED"]:::P
+    N6_1["Payment adapter<br/>Idempotency and lookup<br/>PROPOSED"]:::P
+    N6_2["Provider API<br/>No network path assumed<br/>PROPOSED"]:::P
+    N6_0 -->|"Invoke"| N6_1 -->|"Approved"| N6_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

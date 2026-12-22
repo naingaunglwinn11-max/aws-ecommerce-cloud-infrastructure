@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1406" viewBox="0 0 1500 1406" role="img">
+<title>CI/CD deployment workflow</title><desc>Proposed workflow. Promote the same tested AMI. One rollout controller per fleet. All environment changes require approval.</desc>
+<rect x="0" y="0" width="1500" height="1406" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1500" height="124" rx="0" fill="#112940" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="30" width="5" height="64" rx="2" fill="#ffab38" stroke="none" stroke-width="1.5"/>
+<text x="62" y="47" font-family="Arial, sans-serif" font-size="17" fill="#aecde2" font-weight="700" text-anchor="start">MYANMAR E-MART     /     AWS ARCHITECTURE     •     P7</text>
+<text x="61" y="94" font-family="Arial, sans-serif" font-size="39" fill="white" font-weight="700" text-anchor="start">CI/CD deployment workflow</text>
+<text x="1450" y="55" font-family="Arial, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="end">07   /   09</text>
+<text x="1450" y="91" font-family="Arial, sans-serif" font-size="18" fill="#ffc568" font-weight="700" text-anchor="end">PRODUCTION HOLD</text>
+<text x="43" y="161" font-family="Arial, sans-serif" font-size="19" fill="#152b42" font-weight="400" text-anchor="start">Proposed workflow. Promote the same tested AMI. One rollout controller per fleet. All environment changes require approval.</text>
+<rect x="30" y="184" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="214" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">01    /    SOURCE BOUNDARY · EXISTING LOCAL CHECKS REUSED</text>
+<rect x="52" y="229" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="244" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 246)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="255" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Reviewed revision</text>
+<text x="119" y="280" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Approved source connection</text>
+<text x="119" y="308" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 284h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 277l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="269" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Trigger</text>
+<rect x="577" y="229" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="244" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(591 246)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="255" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CodePipeline</text>
+<text x="644" y="280" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Orchestration only</text>
+<text x="644" y="308" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M931 284h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 277l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="269" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Run</text>
+<rect x="1102" y="229" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="244" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(1116 246)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="255" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CodeBuild</text>
+<text x="1169" y="280" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Tests and source scans</text>
+<text x="1169" y="308" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<rect x="30" y="350" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="380" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">02    /    IMAGE FACTORY · ISOLATED BUILD ACCOUNT</text>
+<rect x="52" y="395" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="410" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 412)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="421" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Validated revision</text>
+<text x="119" y="446" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Pinned inputs</text>
+<text x="119" y="474" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 450h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 443l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="435" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Request</text>
+<rect x="577" y="395" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="410" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(591 412)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="421" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">EC2 Image Builder</text>
+<text x="644" y="446" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Bake and test AMI</text>
+<text x="644" y="474" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M931 450h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 443l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="435" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Record</text>
+<rect x="1102" y="395" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="410" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(1116 412)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="421" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Release manifest</text>
+<text x="1169" y="446" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Version, digest and AMI ID</text>
+<text x="1169" y="474" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<rect x="30" y="516" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="546" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">03    /    PROMOTE · ENVIRONMENT-SPECIFIC IDENTITY AND STATE</text>
+<rect x="52" y="561" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="576" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 578)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="587" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Release manifest</text>
+<text x="119" y="612" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Restricted artifact bucket</text>
+<text x="119" y="640" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 616h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 609l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="601" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Test</text>
+<rect x="577" y="561" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="576" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(591 578)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="587" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Development</text>
+<text x="644" y="612" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Isolated fixtures</text>
+<text x="644" y="640" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M931 616h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 609l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="601" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Promote</text>
+<rect x="1102" y="561" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="576" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(1116 578)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="587" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Staging</text>
+<text x="1169" y="612" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Checkout and rollback drill</text>
+<text x="1169" y="640" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<rect x="30" y="682" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="712" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">04    /    PRODUCTION · MANUAL APPROVAL</text>
+<rect x="52" y="727" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="742" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 744)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="753" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Staging evidence</text>
+<text x="119" y="778" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Review alarms and plan</text>
+<text x="119" y="806" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 782h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 775l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="767" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Approve</text>
+<rect x="577" y="727" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="742" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(591 744)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="753" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Production runner</text>
+<text x="644" y="778" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Pin approved AMI</text>
+<text x="644" y="806" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M931 782h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 775l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="767" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Template</text>
+<rect x="1102" y="727" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="742" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(1116 744)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="753" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">ASG refresh</text>
+<text x="1169" y="778" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Health-gated replacement</text>
+<text x="1169" y="806" font-family="Arial, sans-serif" font-size="14" fill="#066555" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<rect x="30" y="848" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="878" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">05    /    ROLLBACK · NO SIMULTANEOUS CODEDEPLOY</text>
+<rect x="52" y="893" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="908" width="44" height="44" rx="7" fill="#aa2c76" stroke="none" stroke-width="1.5"/>
+<path d="M5 31H35 M5 31V7 M9 23 15 17 20 21 30 9 M24 9H30V15" transform="translate(66 910)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="919" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Health gates</text>
+<text x="119" y="944" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">SLO and canary checks</text>
+<text x="119" y="972" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 948h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 941l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="933" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Breach</text>
+<rect x="577" y="893" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="908" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(591 910)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="919" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Stop promotion</text>
+<text x="644" y="944" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Review failed version</text>
+<text x="644" y="972" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M931 948h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 941l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="933" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Revert</text>
+<rect x="1102" y="893" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="908" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(1116 910)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="919" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Prior AMI</text>
+<text x="1169" y="944" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Reconcile template and IaC</text>
+<text x="1169" y="972" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<rect x="30" y="1014" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="1044" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">06    /    OPTIONAL · CONTAINER WORKER PATH ONLY</text>
+<rect x="52" y="1059" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="1074" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 1076)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="1085" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CodeBuild</text>
+<text x="119" y="1110" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Separate worker build</text>
+<text x="119" y="1138" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 1114h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 1107l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="1099" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Push</text>
+<rect x="577" y="1059" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="1074" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(591 1076)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="1085" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Amazon ECR</text>
+<text x="644" y="1110" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Pinned image digest</text>
+<text x="644" y="1138" font-family="Arial, sans-serif" font-size="14" fill="#964507" font-weight="700" text-anchor="start">OPTIONAL</text>
+<path d="M931 1114h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 1107l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="1099" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Consume</text>
+<rect x="1102" y="1059" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="1074" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(1116 1076)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="1085" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Order workers</text>
+<text x="1169" y="1110" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Only for image packaging</text>
+<text x="1169" y="1138" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<rect x="30" y="1180" width="1440" height="154" rx="12" fill="#f2f6fa" stroke="#ccd9e5" stroke-width="1.5"/>
+<text x="53" y="1210" font-family="Arial, sans-serif" font-size="17" fill="#344d66" font-weight="700" text-anchor="start">07    /    OPTIONAL · ALTERNATIVE RELEASE MODEL</text>
+<rect x="52" y="1225" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="64" y="1240" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(66 1242)" stroke="white" stroke-width="2" fill="none"/>
+<text x="119" y="1251" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CodePipeline</text>
+<text x="119" y="1276" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Separate app release</text>
+<text x="119" y="1304" font-family="Arial, sans-serif" font-size="14" fill="#245caa" font-weight="700" text-anchor="start">PROPOSED</text>
+<path d="M406 1280h151" stroke="#344e63" stroke-width="2.5"/><path d="M557 1273l12 7 -12 7Z" fill="#344e63"/>
+<text x="486" y="1265" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Choose</text>
+<rect x="577" y="1225" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="589" y="1240" width="44" height="44" rx="7" fill="#285577" stroke="none" stroke-width="1.5"/>
+<path d="M5 7H35V29H5Z M10 14 15 18 10 22 M19 22H27 M13 34H27" transform="translate(591 1242)" stroke="white" stroke-width="2" fill="none"/>
+<text x="644" y="1251" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">CodeDeploy</text>
+<text x="644" y="1276" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">Only after new decision</text>
+<text x="644" y="1304" font-family="Arial, sans-serif" font-size="14" fill="#964507" font-weight="700" text-anchor="start">OPTIONAL</text>
+<path d="M931 1280h151" stroke="#344e63" stroke-width="2.5"/><path d="M1082 1273l12 7 -12 7Z" fill="#344e63"/>
+<text x="1011" y="1265" font-family="Arial, sans-serif" font-size="16" fill="#29445c" font-weight="700" text-anchor="middle">Exclusive</text>
+<rect x="1102" y="1225" width="346" height="94" rx="8" fill="white" stroke="#c3d2df" stroke-width="1.5"/>
+<rect x="1114" y="1240" width="44" height="44" rx="7" fill="#c35b08" stroke="none" stroke-width="1.5"/>
+<path d="M9 9H31V31H9Z M15 15H25V25H15Z M15 5V9M25 5V9M15 31V35M25 31V35M5 15H9M5 25H9M31 15H35M31 25H35" transform="translate(1116 1242)" stroke="white" stroke-width="2" fill="none"/>
+<text x="1169" y="1251" font-family="Arial, sans-serif" font-size="21" fill="#142b42" font-weight="700" text-anchor="start">Alternate fleet</text>
+<text x="1169" y="1276" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="400" text-anchor="start">No active ASG rollout</text>
+<text x="1169" y="1304" font-family="Arial, sans-serif" font-size="14" fill="#964507" font-weight="700" text-anchor="start">OPTIONAL</text>
+<text x="42" y="1383" font-family="Arial, sans-serif" font-size="17" fill="#40566a" font-weight="400" text-anchor="start">Read each row left to right. Repeated services are shared. Labels show source or design status only.</text>
+<text x="1455" y="1383" font-family="Arial, sans-serif" font-size="16" fill="#40566a" font-weight="700" text-anchor="end">NO LIVE VERIFICATION</text>
+</svg>

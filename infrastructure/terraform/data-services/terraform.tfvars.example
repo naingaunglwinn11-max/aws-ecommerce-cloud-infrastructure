@@ -1,0 +1,70 @@
+# EXAMPLE ONLY — not a deployment configuration.
+# Replace all identifiers with outputs from the other stacks.
+# Do not commit terraform.tfvars.
+
+aws_region  = "eu-west-1"
+project_name = "myanmar-emart"
+environment  = "portfolio"
+
+vpc_id = "vpc-REPLACE_ME"
+
+data_subnet_ids = [
+  "subnet-DATA_AZ1",
+  "subnet-DATA_AZ2"
+]
+
+application_subnet_ids = [
+  "subnet-APP_AZ1",
+  "subnet-APP_AZ2"
+]
+
+application_security_group_id = "sg-APP_REPLACE_ME"
+database_security_group_id   = "sg-DATABASE_REPLACE_ME"
+cache_security_group_id      = "sg-CACHE_REPLACE_ME"
+
+# Must match the IAM role used by the EC2 instance profile.
+application_iam_role_name = "REPLACE_WITH_APPLICATION_IAM_ROLE"
+
+# Version reported in the original coursework.
+# Confirm current regional availability before any deployment.
+mysql_engine_version = "8.4.5"
+mysql_parameter_group_family = "mysql8.4"
+database_name = "myanmar_emart"
+master_username = "emart_admin"
+application_db_username = "emart_runtime"
+# SQL review output only. Supply grants after reviewing the real schema.
+application_table_grants = {}
+
+db_instance_class = "db.t4g.micro"
+db_allocated_storage = 100
+db_max_allocated_storage = 250
+
+rds_backup_retention_days = 7
+backup_retention_days = 35
+backup_schedule = "cron(0 8 * * ? *)"
+rds_backup_window = "18:00-19:00"
+rds_maintenance_window = "sun:21:00-sun:22:00"
+
+redis_engine_version = "7.0"
+redis_node_type = "cache.t4g.micro"
+redis_num_cache_clusters = 2
+
+redis_user_id = "myanmar-emart-app"
+redis_user_group_id = "myanmar-emart-users"
+
+redis_snapshot_retention_days = 7
+redis_snapshot_window = "03:00-04:00"
+redis_maintenance_window = "sun:06:00-sun:07:00"
+
+# Interface endpoints have ongoing charges.
+# Review three endpoints in each application AZ before deployment.
+enable_interface_endpoints = true
+
+interface_endpoint_services = [
+  "secretsmanager",
+  "ssm",
+  "ssmmessages"
+]
+
+enable_database_log_exports = true
+enable_slow_query_export    = false

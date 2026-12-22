@@ -1,0 +1,20 @@
+# Local development and sensitive infrastructure outputs
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+__pycache__/
+*.pyc
+node_modules/

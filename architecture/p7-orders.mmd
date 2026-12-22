@@ -1,0 +1,70 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Order processing workflow | Proposed P3 workflow. Repeated components show the same service. Never retry an unknown charge without reconciliation.
+  subgraph L0["Identity and checkout"]
+    direction LR
+    N0_0["Cognito<br/>OIDC access token<br/>PROPOSED"]:::P
+    N0_1["Signed request<br/>Idempotency key<br/>PROPOSED"]:::P
+    N0_2["Order API<br/>Validate issuer and scope<br/>PROPOSED"]:::P
+    N0_0 -->|"Token"| N0_1 -->|"Via edge"| N0_2
+  end
+  subgraph L1["Transaction · one commit"]
+    direction LR
+    N1_0["Order API<br/>Validate cart<br/>PROPOSED"]:::P
+    N1_1["RDS Proxy<br/>Pool private connections<br/>PROPOSED"]:::P
+    N1_2["Orders and outbox<br/>PENDING • same MySQL<br/>PROPOSED"]:::P
+    N1_0 -->|"IAM + TLS"| N1_1 -->|"SQL"| N1_2
+  end
+  subgraph L2["Publish · at least once"]
+    direction LR
+    N2_0["Outbox Lambda<br/>Poll committed rows<br/>PROPOSED"]:::P
+    N2_1["EventBridge<br/>OrderCreated rule<br/>PROPOSED"]:::P
+    N2_2["Orders queue<br/>SQS Standard<br/>PROPOSED"]:::P
+    N2_0 -->|"PutEvents"| N2_1 -->|"Deliver"| N2_2
+  end
+  subgraph L3["Consumption · deduplicate by event and order"]
+    direction LR
+    N3_0["Orders queue<br/>Visibility and retries<br/>PROPOSED"]:::P
+    N3_1["Dispatcher Lambda<br/>Durable execution ledger<br/>PROPOSED"]:::P
+    N3_2["Step Functions<br/>Standard workflow<br/>PROPOSED"]:::P
+    N3_0 -->|"Batch"| N3_1 -->|"Start"| N3_2
+  end
+  subgraph L4["Compensation · isolate payment adapter"]
+    direction LR
+    N4_0["Step Functions<br/>Reserve via task Lambda<br/>PROPOSED"]:::P
+    N4_1["Payment adapter<br/>Provider and path pending<br/>PROPOSED"]:::P
+    N4_2["Release stock<br/>PAYMENT_FAILED<br/>PROPOSED"]:::P
+    N4_0 -->|"Request"| N4_1 -->|"Decline"| N4_2
+  end
+  subgraph L5["Success · no email before commit"]
+    direction LR
+    N5_0["Confirmed charge<br/>Commit CONFIRMED<br/>PROPOSED"]:::P
+    N5_1["Notification task<br/>Deduplicate email<br/>PROPOSED"]:::P
+    N5_2["Amazon SES<br/>Verified sender required<br/>PROPOSED"]:::P
+    N5_0 -->|"Emit"| N5_1 -->|"Send"| N5_2
+  end
+  subgraph L6["Delivery failures · distinct queues"]
+    direction LR
+    N6_0["EventBridge<br/>Target retries exhausted<br/>PROPOSED"]:::P
+    N6_1["Target DLQ<br/>Delivery errors only<br/>PROPOSED"]:::P
+    N6_2["Operator<br/>Controlled redrive<br/>PROPOSED"]:::P
+    N6_0 -->|"Failure"| N6_1 -->|"Review"| N6_2
+  end
+  subgraph L7["Consumer failures · separate from workflow failures"]
+    direction LR
+    N7_0["Orders queue<br/>Receive limit exceeded<br/>PROPOSED"]:::P
+    N7_1["Consumer DLQ<br/>Poison messages<br/>PROPOSED"]:::P
+    N7_2["Operator<br/>No blind payment replay<br/>PROPOSED"]:::P
+    N7_0 -->|"Redrive"| N7_1 -->|"Review"| N7_2
+  end
+  subgraph L8["Ambiguous payment"]
+    direction LR
+    N8_0["Unknown result<br/>Do not repeat charge<br/>PROPOSED"]:::P
+    N8_1["Provider status<br/>Idempotency reference<br/>PROPOSED"]:::P
+    N8_2["Manual review<br/>REQUIRES_REVIEW<br/>PROPOSED"]:::P
+    N8_0 -->|"Query"| N8_1 -->|"Unresolved"| N8_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

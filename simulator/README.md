@@ -1,0 +1,9 @@
+# Interactive architecture simulator
+
+Offline synthetic reference only. No AWS calls or production evidence.
+
+From this directory: `python3 -m http.server 8766 --bind 127.0.0.1` (only if port 8766 is free). Open http://127.0.0.1:8766/.
+
+Choose a scenario and variant. Play, pause, seek, step, inspect, or select a guided tour. The full recording tour covers 34 variants. The public simulator uses original neutral symbols. See [asset attribution](ASSET-ATTRIBUTION.md).
+
+Run Node test modules in `tests/` for deterministic local regression checks. Browser harnesses are additional checks, not proof of live AWS behavior.

@@ -1,0 +1,56 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% CI/CD deployment workflow | Proposed workflow. Promote the same tested AMI. One rollout controller per fleet. All environment changes require approval.
+  subgraph L0["Source boundary · existing local checks reused"]
+    direction LR
+    N0_0["Reviewed revision<br/>Approved source connection<br/>PROPOSED"]:::P
+    N0_1["CodePipeline<br/>Orchestration only<br/>PROPOSED"]:::P
+    N0_2["CodeBuild<br/>Tests and source scans<br/>PROPOSED"]:::P
+    N0_0 -->|"Trigger"| N0_1 -->|"Run"| N0_2
+  end
+  subgraph L1["Image factory · isolated build account"]
+    direction LR
+    N1_0["Validated revision<br/>Pinned inputs<br/>PROPOSED"]:::P
+    N1_1["EC2 Image Builder<br/>Bake and test AMI<br/>PROPOSED"]:::P
+    N1_2["Release manifest<br/>Version, digest and AMI ID<br/>PROPOSED"]:::P
+    N1_0 -->|"Request"| N1_1 -->|"Record"| N1_2
+  end
+  subgraph L2["Promote · environment-specific identity and state"]
+    direction LR
+    N2_0["Release manifest<br/>Restricted artifact bucket<br/>PROPOSED"]:::P
+    N2_1["Development<br/>Isolated fixtures<br/>PROPOSED"]:::P
+    N2_2["Staging<br/>Checkout and rollback drill<br/>PROPOSED"]:::P
+    N2_0 -->|"Test"| N2_1 -->|"Promote"| N2_2
+  end
+  subgraph L3["Production · manual approval"]
+    direction LR
+    N3_0["Staging evidence<br/>Review alarms and plan<br/>PROPOSED"]:::P
+    N3_1["Production runner<br/>Pin approved AMI<br/>PROPOSED"]:::P
+    N3_2["ASG refresh<br/>Health-gated replacement<br/>IMPLEMENTED"]:::I
+    N3_0 -->|"Approve"| N3_1 -->|"Template"| N3_2
+  end
+  subgraph L4["Rollback · no simultaneous CodeDeploy"]
+    direction LR
+    N4_0["Health gates<br/>SLO and canary checks<br/>PROPOSED"]:::P
+    N4_1["Stop promotion<br/>Review failed version<br/>PROPOSED"]:::P
+    N4_2["Prior AMI<br/>Reconcile template and IaC<br/>PROPOSED"]:::P
+    N4_0 -->|"Breach"| N4_1 -->|"Revert"| N4_2
+  end
+  subgraph L5["Optional · container worker path only"]
+    direction LR
+    N5_0["CodeBuild<br/>Separate worker build<br/>PROPOSED"]:::P
+    N5_1["Amazon ECR<br/>Pinned image digest<br/>OPTIONAL"]:::O
+    N5_2["Order workers<br/>Only for image packaging<br/>PROPOSED"]:::P
+    N5_0 -->|"Push"| N5_1 -->|"Consume"| N5_2
+  end
+  subgraph L6["Optional · alternative release model"]
+    direction LR
+    N6_0["CodePipeline<br/>Separate app release<br/>PROPOSED"]:::P
+    N6_1["CodeDeploy<br/>Only after new decision<br/>OPTIONAL"]:::O
+    N6_2["Alternate fleet<br/>No active ASG rollout<br/>OPTIONAL"]:::O
+    N6_0 -->|"Choose"| N6_1 -->|"Exclusive"| N6_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

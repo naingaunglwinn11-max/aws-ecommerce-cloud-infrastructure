@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Guided tour and camera browser regression</title>
+<style>body{background:#0b1421;color:#eaf2fa;font:14px system-ui}pre{white-space:pre-wrap}iframe{width:1280px;height:720px;border:1px solid #789}</style>
+<h1>Guided tour and camera browser regression</h1><p>Actual first-chapter playback, user cancellation, camera and navigation. Keep this tab visible. Not a visual or accessibility acceptance test.</p><pre id="report">Loading…</pre><iframe id="app" title="Simulator under test"></iframe>
+<script type="module">
+const frame=document.querySelector('#app'),report=document.querySelector('#report');
+if(new URLSearchParams(location.search).has('small')){frame.style.width='800px';frame.style.height='600px'}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+frame.onload=async()=>{const w=frame.contentWindow,d=frame.contentDocument,$=id=>d.getElementById(id),fails=[],errors=[];let checks=0;const check=(ok,msg)=>{checks++;if(!ok)fails.push(msg)};
+const change=(id,value)=>{$(id).value=value;$(id).dispatchEvent(new w.Event('change',{bubbles:true}))};
+const wait=async(fn,ms=12000)=>{const deadline=performance.now()+ms;while(!fn()&&performance.now()<deadline)await sleep(50);return fn()};
+w.addEventListener('error',e=>errors.push(e.message));w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+try{
+check($('phasePill').textContent==='Paused'&&$('tourStatus').textContent==='Manual exploration','no auto-start');
+$('present').click();check(!!$('scenePick').getClientRects().length&&!!$('branch').getClientRects().length,'navigation remains visible in presentation');change('scenePick','product');change('branch','miss');check($('scenePick').value==='product'&&$('branch').value==='miss','presentation selection synchronized');$('present').click();
+change('speed','2');$('tourStart').click();check($('scenePick').value==='access'&&$('branch').value==='dynamic','overview starts with dynamic access');check($('phasePill').textContent==='Playing'&&$('cameraFollow').checked,'tour playback and follow enabled');
+await sleep(300);$('play').click();const paused=$('scrub').value;await sleep(250);check($('scrub').value===paused,'playback pauses during chapter');$('play').click();
+check(await wait(()=>$('tourStatus').textContent.includes('next chapter soon')),'first chapter reaches natural completion');$('play').click();check($('tourStatus').textContent.includes('paused'),'hold between chapters');await sleep(1500);check($('scenePick').value==='access','held tour does not advance');$('play').click();check(await wait(()=>$('scenePick').value==='checkout',5000),'resume advances to checkout');
+$('tourStop').click();check($('phasePill').textContent==='Paused'&&$('tourStatus').textContent==='Manual exploration','stop pauses and clears tour');await sleep(1500);check($('scenePick').value==='checkout','stopped tour cannot advance');
+$('tourStart').click();change('scenePick','scale');check($('tourStatus').textContent==='Manual exploration'&&$('scenePick').value==='scale'&&$('phasePill').textContent==='Paused','manual switching cancels tour');
+$('reduced').checked=true;$('reduced').dispatchEvent(new w.Event('change',{bubbles:true}));$('cameraFollow').checked=true;$('cameraFollow').dispatchEvent(new w.Event('change',{bubbles:true}));$('next').click();const a=$('diagram').getAttribute('viewBox');$('back').click();$('next').click();check($('diagram').getAttribute('viewBox')===a,'camera reconstructs after reverse and forward');const coords=a.split(/\s+/).map(Number);check(coords.length===4&&coords.every(Number.isFinite)&&coords[2]>0,'camera bounds finite');$('fit').click();check(!$('cameraFollow').checked&&$('diagram').getAttribute('viewBox')==='0 0 1100 700','fit overrides camera');
+if(w.innerWidth<=900){const node=d.querySelector('.node');node.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));check($('panel').getAttribute('aria-expanded')==='true','node selection exposes narrow inspector');$('closeDetails').click();check($('panel').getAttribute('aria-expanded')==='false','drawer closes');}
+}catch(e){fails.push(e.stack||String(e))}fails.push(...errors);report.textContent=`${fails.length?'FAIL':'PASS'}: ${checks} tour and camera browser checks\nFailures: ${fails.length}\n${fails.join('\n')}`;};
+frame.src='../index.html';
+</script></html>

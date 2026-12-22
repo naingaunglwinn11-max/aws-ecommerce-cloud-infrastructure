@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8"><title>State and fleet browser regression</title>
+<style>body{background:#0b1421;color:#d9edff;font:14px system-ui}pre{white-space:pre-wrap}iframe{width:1280px;height:720px;border:1px solid #789}</style>
+<h1>Offline state and fleet browser regression</h1><p>DOM and geometry checks, not a visual or accessibility audit.</p><pre id="report">Running…</pre><iframe id="app" title="Local simulator under test"></iframe>
+<script type="module">
+const frame=document.querySelector('#app'), report=document.querySelector('#report');
+if(new URLSearchParams(location.search).has('small')){frame.style.width='800px';frame.style.height='600px'}
+frame.onload=()=>{
+const w=frame.contentWindow,d=frame.contentDocument,fail=[];
+const check=(ok,msg)=>{if(!ok)fail.push(msg)};
+const change=(id,value)=>{const el=d.getElementById(id);el.value=value;el.dispatchEvent(new w.Event('change',{bubbles:true}))};
+const state=()=>d.getElementById('syntheticState').textContent;
+const targets=()=>[...d.querySelectorAll('#fleetProjection .fleet-target')];
+const geometry=()=>targets().forEach((g,i)=>{const r=g.querySelector('rect').getBBox();g.querySelectorAll('text').forEach(t=>{const b=t.getBBox();check(b.x>=r.x&&b.x+b.width<=r.x+r.width+0.5&&b.y>=r.y&&b.y+b.height<=r.y+r.height+0.5,`target ${i+1} text overflows`)});});
+const next=()=>d.getElementById('next').click(),back=()=>d.getElementById('back').click(),restart=()=>d.getElementById('restart').click();
+change('scenePick','scale');change('branch','in');
+check(targets().length===4&&state().includes('4 HEALTHY'),'scale-in starts with four healthy');check(targets().every(t=>t.textContent.includes('EXISTING TARGET')),'scale-in labels existing fleet');geometry();
+next();check(targets().length===4&&targets().filter(x=>x.classList.contains('draining')).length===2&&state().includes('2 HEALTHY + 2 DRAINING'),'scale-in drains two');geometry();
+const drain=state();next();check(targets().length===2&&state().includes('2 HEALTHY'),'drained targets removed');back();check(state()===drain&&targets().length===4,'reverse reconstructs draining');restart();check(targets().length===4&&state().includes('4 HEALTHY'),'restart restores four');
+change('branch','spike');for(let i=0;i<4;i++)next();check(targets().length===4&&targets().filter(x=>x.classList.contains('launching')).length===2&&state().includes('2 HEALTHY + 2 LAUNCHING'),'scale-out launches without routing');geometry();
+const launch=state();next();check(targets().filter(x=>x.classList.contains('warming')).length===2&&state().includes('2 HEALTHY + 2 WARMING'),'warmup not routable');geometry();
+next();check(targets().length===4&&state().includes('4 HEALTHY'),'healthy fleet grows');back();back();check(state()===launch,'reverse reconstructs launch');
+const scrub=d.getElementById('scrub');scrub.value=0;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));check(targets().length===2&&state().includes('2 HEALTHY'),'scrub reconstructs start');
+change('scenePick','auth');for(const [branch,claim] of [['invalid','NOT TRUSTED'],['expired','EXPIRED'],['audience','WRONG AUDIENCE'],['scope','INSUFFICIENT SCOPE']]){change('branch',branch);for(let i=0;i<4;i++)next();check(state().includes('REJECTED')&&state().includes(claim),`auth ${branch} fails closed`);const rejected=state();next();back();check(state()===rejected,`auth ${branch} reverse`);scrub.value=scrub.max;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));check(d.getElementById('stepDetail').textContent.includes('Expected terminal:'),`auth ${branch} terminal`);scrub.value=Number(scrub.max)-0.5;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));check(!d.getElementById('stepDetail').textContent.includes('Expected terminal:'),`auth ${branch} stale terminal description`);}
+change('scenePick','release');change('branch','rollback');for(let i=0;i<3;i++)next();
+check(state().includes('READINESS FAILED')&&state().includes('KNOWN-GOOD ONLY'),'rollback failed readiness and routable known-good');const failureState=state();back();check(state().includes('ROLLING - SIMULATED'),'rollback reverse pre-failure');next();check(state()===failureState,'rollback failure reconstructed');
+next();check(state().includes('FROZEN - REVIEW'),'rollback freezes');next();check(state().includes('KNOWN-GOOD 17 - SELECTED'),'rollback selects known-good');
+scrub.value=scrub.max;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));check(state().includes('HOLD - REVIEW')&&state().includes('HEALTHY - 17'),'rollback terminal hold and healthy fleet');restart();check(state().includes('VALIDATING')&&state().includes('KNOWN-GOOD 17'),'rollback restart');
+change('scenePick','disaster');
+for(const [branch,fenceAt] of [['snapshot',4],['pitr',3]]){change('branch',branch);for(let i=0;i<fenceAt;i++)next();check(state().includes('FENCED - SYNTHETIC ONLY'),`${branch} synthetic fencing`);next();check(state().includes('UNRESOLVED - NO SEND'),`${branch} unresolved notification`);const reviewState=state();next();check(state().includes('HOLD - REVIEW'),`${branch} hold`);back();check(state()===reviewState,`${branch} reverse reconciliation`);restart();check(state().includes('REAL FENCING UNVERIFIED'),`${branch} restart`);}
+change('scenePick','observe');change('branch','canaryFail');
+check(state().includes('INSUFFICIENT DATA')&&state().includes('UNVERIFIED'),'canary starts without alarm or delivery proof');
+next();check(state().includes('1 FAILED SAMPLE')&&state().includes('INSUFFICIENT DATA'),'failed sample precedes alarm');
+next();check(state().includes('ALARM - SYNTHETIC')&&state().includes('UNVERIFIED'),'synthetic alarm without delivery claim');const alarmState=state();
+next();check(state().includes('RETRY PASSED - SYNTHETIC')&&state().includes('ALARM - SYNTHETIC'),'retry precedes alarm clear');back();check(state()===alarmState,'canary reverse reconstructs alarm');
+scrub.value=scrub.max;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));check(state().includes('OK - SYNTHETIC')&&state().includes('UNVERIFIED'),'terminal synthetic OK and unverified delivery');restart();check(state().includes('NOT RUN')&&state().includes('INSUFFICIENT DATA'),'canary restart');
+change('scenePick','orders');change('branch','redrive');
+check(state().includes('SIM-EVT-01')&&state().includes('0 SHOWN')&&state().includes('PENDING'),'redrive starts with model event');
+next();check(state().includes('1 SHOWN')&&state().includes('ATTEMPT FAILED'),'first receive failed');
+next();check(state().includes('2 SHOWN')&&state().includes('RETRY FAILED'),'second receive failed');
+back();check(state().includes('1 SHOWN')&&!state().includes('2 SHOWN'),'redrive reverse reconstructs');
+next();next();check(state().includes('CONSUMER DLQ - REVIEW')&&state().includes('PENDING'),'consumer DLQ remains pending');
+scrub.value=scrub.max;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));check(state().includes('CONSUMER DLQ - REVIEW'),'redrive endpoint scrub');
+restart();check(state().includes('0 SHOWN')&&!state().includes('CONSUMER DLQ - REVIEW'),'redrive restart reconstructs');
+change('scenePick','checkout');change('branch','accepted');for(let i=0;i<6;i++)next();
+check(state().includes('SIM-KEY-01')&&state().includes('SIM-ORDER-01'),'checkout commit identities');
+for(let i=6;i<18;i++)next();check(state().includes('SIM-ORDER-01')&&state().includes('NO DUPLICATE'),'same-key retry returns same order');
+back();check(state().includes('SIM-ORDER-01'),'checkout reverse keeps original order');restart();check(!state().includes('SIM-ORDER-01'),'checkout restart clears order');
+change('branch','conflict');for(let i=0;i<6;i++)next();check(state().includes('MODEL A')&&state().includes('MODEL B')&&state().includes('NO NEW INTENT'),'payload conflict');
+change('branch','unknown');for(let i=0;i<4;i++)next();check(state().includes('UNKNOWN')&&!state().includes('SIM-ORDER-02'),'unknown commit not fabricated');
+for(let i=4;i<7;i++)next();check(state().includes('SIM-ORDER-02')&&state().includes('NO DUPLICATE'),'reconciled original result');
+back();check(!state().includes('SIM-ORDER-02'),'unknown reverse');scrub.value=scrub.max;scrub.dispatchEvent(new Event('input',{bubbles:true}));check(state().includes('SIM-ORDER-02'),'unknown endpoint scrub');
+change('scenePick','failure');change('branch','decline');next();next();
+check(state().includes('SIM-ORDER-01')&&state().includes('SIM-RES-01')&&state().includes('SIM-DECLINE-01')&&state().includes('RESERVED'),'confirmed decline with model references');
+next();next();check(state().includes('PAYMENT_FAILED')&&state().includes('RELEASED')&&state().includes('SIM-RES-01'),'atomic failure and release');
+back();check(state().includes('RESERVED')&&state().includes('SIM-DECLINE-01'),'decline reverse');restart();check(state().includes('NOT OBSERVED')&&!state().includes('SIM-DECLINE-01'),'decline restart');
+change('branch','unknown');for(let i=0;i<3;i++)next();
+check(state().includes('REQUIRES_REVIEW')&&state().includes('SIM-PAY-KEY-01')&&state().includes('NOT OBSERVED')&&state().includes('RESERVED'),'unknown retained for review');
+back();check(!state().includes('REQUIRES_REVIEW')&&state().includes('RESERVED'),'unknown reverse');scrub.value=scrub.max;scrub.dispatchEvent(new Event('input',{bubbles:true}));check(state().includes('REQUIRES_REVIEW')&&state().includes('NOT OBSERVED'),'unknown endpoint');
+report.textContent=fail.length?'FAIL\n'+fail.join('\n'):'PASS: fleet, auth, rollback, recovery gates, canary, reverse, restart, scrub, and text geometry';
+};
+frame.src='../index.html';
+</script>

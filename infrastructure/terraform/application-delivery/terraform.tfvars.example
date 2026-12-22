@@ -1,0 +1,56 @@
+# EXAMPLE ONLY.
+# Replace every placeholder with real, approved values before planning.
+# This file is not automatically loaded by Terraform.
+
+aws_region = "eu-west-1"
+
+vpc_id = "vpc-REPLACE_ME"
+
+public_subnet_ids = [
+  "subnet-PUBLIC_AZ1",
+  "subnet-PUBLIC_AZ2"
+]
+
+application_subnet_ids = [
+  "subnet-APP_AZ1",
+  "subnet-APP_AZ2"
+]
+
+alb_security_group_id = "sg-ALB_REPLACE_ME"
+app_security_group_id = "sg-APP_REPLACE_ME"
+
+ami_id = "ami-REPLACE_ME"
+instance_type = "t3.micro"
+# The application stack creates its own EC2 instance profile.
+
+alb_origin_domain_name = "origin.example.com"
+route53_zone_id = "REPLACE_WITH_HOSTED_ZONE_ID"
+
+# Regional ACM certificate covering origin.example.com.
+alb_certificate_arn = "arn:aws:acm:eu-west-1:ACCOUNT:certificate/REPLACE_ME"
+
+# CloudFront viewer certificate must be in us-east-1.
+cloudfront_certificate_arn = "arn:aws:acm:us-east-1:ACCOUNT:certificate/REPLACE_ME"
+
+cloudfront_aliases = ["www.example.com"]
+
+static_bucket_name = "REPLACE-WITH-GLOBALLY-UNIQUE-BUCKET-NAME"
+
+# Null creates the CloudFront WAF baseline. An existing global ACL replaces it.
+web_acl_arn         = null
+waf_requests_per_ip = 2000
+
+# Supply the required sensitive origin_verification object through a protected
+# runtime input. Never put its name suffix or values in this file.
+
+min_size         = 2
+desired_capacity = 2
+max_size         = 4
+
+# The reviewed image must serve this route on the default HTTP host, port 80.
+health_check_path  = "/readyz"
+target_cpu_percent = 60
+startup_seconds    = 300
+
+# Enable only when Route 53 owns every certificate name.
+manage_acm_certificates = false

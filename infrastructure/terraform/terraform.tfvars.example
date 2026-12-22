@@ -1,0 +1,33 @@
+# Copy this file to terraform.tfvars and select your actual Region.
+# Do not commit terraform.tfvars.
+
+aws_region = "REPLACE_ME"
+
+project_name = "myanmar-emart"
+environment  = "portfolio"
+
+vpc_cidr = "10.20.0.0/16"
+
+availability_zone_count = 2
+
+public_subnet_cidrs = [
+  "10.20.1.0/24",
+  "10.20.2.0/24"
+]
+
+app_subnet_cidrs = [
+  "10.20.11.0/24",
+  "10.20.12.0/24"
+]
+
+data_subnet_cidrs = [
+  "10.20.21.0/24",
+  "10.20.22.0/24"
+]
+
+# NAT Gateways have ongoing hourly and data-processing costs.
+# Keep false until the deployment budget and egress design are approved.
+enable_nat_gateways = false
+
+# Null selects automatic lookup. A supplied ID must match the regional list.
+cloudfront_origin_prefix_list_id = null

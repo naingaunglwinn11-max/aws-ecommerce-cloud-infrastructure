@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Actual playback regression</title>
+<style>body{font:14px system-ui;background:#0b1421;color:#dbeef2;margin:20px}pre{white-space:pre-wrap}iframe{width:1280px;height:720px;border:1px solid #668}</style>
+<h1>Actual playback regression</h1>
+<p>Runs every branch through the real player (default 2×; use ?speed=0.5 or ?speed=1). Keep this tab visible. This is not a visual or accessibility audit.</p>
+<pre id="report">Loading…</pre>
+<iframe id="subject" title="Simulator under test"></iframe>
+<script type="module">
+const frame=document.querySelector('#subject'), report=document.querySelector('#report');
+const speed=Number(new URLSearchParams(location.search).get('speed')||2);if(![.5,1,2].includes(speed))throw Error('invalid speed');
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+frame.onload=async()=>{
+  const w=frame.contentWindow,d=frame.contentDocument,fail=[],completed=[];
+  const errors=[];
+  w.addEventListener('error',e=>errors.push(e.message));
+  w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+  const change=(id,value)=>{const e=d.getElementById(id);e.value=value;e.dispatchEvent(new w.Event('change',{bubbles:true}));};
+  const count=()=>{const m=d.getElementById('stepCount').textContent.match(/(\d+)\s*\/\s*(\d+)/);return m?[Number(m[1]),Number(m[2])]:[0,0];};
+  try{
+    const picker=d.getElementById('scenePick');
+    if(!picker) throw Error('app initialization failed');
+    const scenes=[...picker.options].map(o=>o.value).filter(Boolean);
+    for(const scene of scenes){
+      change('scenePick',scene);
+      const branches=[...d.getElementById('branch').options].map(o=>o.value);
+      for(const branch of branches){
+        change('branch',branch);change('speed',String(speed));
+        const [first,total]=count(),seen=new Set([first]);
+        let previous=first,backward=false;
+        if(first!==1||!total){fail.push(`${scene}/${branch}: bad initial count ${first}/${total}`);continue;}
+        const observer=new MutationObserver(()=>{const [n]=count();if(n<previous)backward=true;previous=n;seen.add(n);});
+        observer.observe(d.getElementById('stepCount'),{childList:true,characterData:true,subtree:true});
+        report.textContent=`Running ${scene}/${branch} (${completed.length} branches completed; ${fail.length} failures)`;
+        d.getElementById('play').click();
+        const deadline=performance.now()+total*3000/speed+6000;
+        while(d.getElementById('phasePill').textContent!=='Complete'&&performance.now()<deadline) await pause(100);
+        observer.disconnect();
+        if(d.getElementById('phasePill').textContent!=='Complete') fail.push(`${scene}/${branch}: playback timeout`);
+        const [last,endTotal]=count();
+        if(last!==total||endTotal!==total) fail.push(`${scene}/${branch}: terminal count ${last}/${endTotal}`);
+        if(backward) fail.push(`${scene}/${branch}: count moved backward during play`);
+        for(let n=1;n<=total;n++) if(!seen.has(n)) fail.push(`${scene}/${branch}: did not observe step ${n}`);
+        completed.push(`${scene}/${branch} (${total} steps)`);
+      }
+    }
+  }catch(e){fail.push(e.stack||String(e));}
+  fail.push(...errors.map(e=>'runtime: '+e));
+  report.textContent=`${fail.length?'FAIL':'PASS'}: ${completed.length} branches through actual playback at ${speed}×\nFailures: ${fail.length}\n${fail.join('\n')}\n\n${completed.join('\n')}`;
+};
+frame.src='../index.html';
+</script>

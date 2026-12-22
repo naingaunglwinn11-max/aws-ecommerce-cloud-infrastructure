@@ -1,0 +1,49 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Security and governance | Control-plane arrows represent policy, evidence or findings. Opt-in regional services require owner and cost approval.
+  subgraph L0["Identity · administrative boundary"]
+    direction LR
+    N0_0["EC2 role<br/>Instance profile<br/>IMPLEMENTED"]:::I
+    N0_1["Scoped policy<br/>DB resource and user<br/>IMPLEMENTED"]:::I
+    N0_2["MySQL IAM<br/>TLS and SQL grants<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"Connect"| N0_1 -->|"Allow"| N0_2
+  end
+  subgraph L1["Secrets · EC2 master read denied"]
+    direction LR
+    N1_0["Data key<br/>Rotation enabled<br/>IMPLEMENTED"]:::I
+    N1_1["Secrets Manager<br/>RDS-managed secret<br/>IMPLEMENTED"]:::I
+    N1_2["MySQL master<br/>Separate from runtime<br/>IMPLEMENTED"]:::I
+    N1_0 -->|"Protect"| N1_1 -->|"Admin only"| N1_2
+  end
+  subgraph L2["Audit · management events"]
+    direction LR
+    N2_0["CloudTrail<br/>Multi-Region trail<br/>IMPLEMENTED"]:::I
+    N2_1["Audit archive<br/>Versioned private bucket<br/>IMPLEMENTED"]:::I
+    N2_2["Retention<br/>365 days plus versions<br/>IMPLEMENTED"]:::I
+    N2_0 -->|"Write"| N2_1 -->|"Lifecycle"| N2_2
+  end
+  subgraph L3["Regional posture · default off"]
+    direction LR
+    N3_0["AWS Config<br/>Recorder and rules<br/>OPTIONAL"]:::O
+    N3_1["Security Hub CSPM<br/>Foundational standard<br/>OPTIONAL"]:::O
+    N3_2["EventBridge<br/>High and critical<br/>OPTIONAL"]:::O
+    N3_0 -->|"Required"| N3_1 -->|"Findings"| N3_2
+  end
+  subgraph L4["Regional response · default off"]
+    direction LR
+    N4_0["GuardDuty + Inspector<br/>Threats and scans<br/>OPTIONAL"]:::O
+    N4_1["Security Hub CSPM<br/>Verify integrations<br/>OPTIONAL"]:::O
+    N4_2["Findings log<br/>CloudWatch Logs<br/>OPTIONAL"]:::O
+    N4_0 -->|"Integration"| N4_1 -->|"Via rule"| N4_2
+  end
+  subgraph L5["Future organisation · no delegated admin assumed"]
+    direction LR
+    N5_0["Organizations<br/>Accounts and OUs<br/>FUTURE"]:::F
+    N5_1["Control Tower<br/>Landing zone governance<br/>FUTURE"]:::F
+    N5_2["Account owners<br/>Resolve regional overlap<br/>FUTURE"]:::F
+    N5_0 -->|"Scope"| N5_1 -->|"Controls"| N5_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

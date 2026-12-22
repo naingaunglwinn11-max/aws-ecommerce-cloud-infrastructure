@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>A5.2 responsive layout regression</title>
+<style>body{font:14px system-ui;background:#101925;color:#eaf2fa}pre{white-space:pre-wrap}iframe{border:1px solid #789}</style>
+<h1>A5.2 responsive layout regression</h1><p>Checks 7 sizes, all variants at three positions per step, control containment, message/card collisions, presentation and the narrow details drawer. Results are DOM geometry, not accessibility or full visual acceptance.</p>
+<pre id="report" role="status">Running…</pre><iframe id="subject" title="Simulator under test"></iframe>
+<script type="module">
+const f=document.querySelector('#subject'),report=document.querySelector('#report');
+const sizes=[[1920,1080],[1440,900],[1280,720],[1024,768],[800,600],[600,700],[390,844]];
+const settle=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+f.width=1440;f.height=900;
+f.onload=async()=>{
+ const w=f.contentWindow,d=f.contentDocument,$=id=>d.getElementById(id),failures=[],errors=[];let checks=0,samples=0,visibleLabels=0,hudOnly=0;
+ w.addEventListener('error',e=>errors.push(e.message));w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+ const change=(id,value)=>{$(id).value=value;$(id).dispatchEvent(new w.Event('change',{bubbles:true}))};
+ const check=(ok,msg)=>{checks++;if(!ok)failures.push(msg)};
+ const rect=e=>e.getBoundingClientRect(),visible=e=>!!e.getClientRects().length&&w.getComputedStyle(e).visibility!=='hidden';
+ const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+ const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+ function layout(ctx){
+   for(const selector of ['header','.stage-bar','.tour-bar','.trace-hud','footer']){
+     const e=d.querySelector(selector);if(!visible(e))continue;const r=rect(e);
+     for(const c of e.querySelectorAll('button,select,input:not([type=checkbox]),.header-actions,.disclosure,.transport,.timeline,.foot-controls,.trace-message'))if(visible(c))check(inside(rect(c),r),ctx+' overflow '+selector+' '+(c.id||c.className));
+     check(e.scrollWidth<=e.clientWidth+1,ctx+' horizontal scroll '+selector);
+   }
+   check(d.documentElement.scrollWidth<=w.innerWidth+1,ctx+' page overflow');check(rect($('viewport')).height>=120,ctx+' canvas too short');
+   for(const id of ['branch','focusPick'])if(visible($(id)))check(inside(rect($(id)),rect(d.querySelector('.stage-bar'))),ctx+' nav control outside');
+ }
+ function sample(ctx,t){
+   const scrub=$('scrub');scrub.value=t;scrub.dispatchEvent(new w.Event('input',{bubbles:true}));samples++;
+   const label=$('messageLabel');check($('traceMessage').textContent.trim().length>2,ctx+' missing HUD');
+   check(w.getComputedStyle($('marker')).display==='none'&&!$('traceTrail'),ctx+' old circle/trail visible');
+   if(visible(label)){
+     visibleLabels++;check(inside(rect(label),rect($('viewport'))),ctx+' label outside canvas');
+     check(![...$('diagram').querySelectorAll('.node text,.fleet-name,.fleet-phase,.route-label,.sub-label,.boundary-label,.fleet-heading')].some(n=>overlap(rect(label),rect(n))),ctx+' label obscures diagram');
+   }else{hudOnly++;}
+ }
+ try{
+   for(const [width,height] of sizes){
+     f.width=width;f.height=height;await settle();
+     for(const scene of [...$('scenePick').options].map(o=>o.value).filter(Boolean)){
+       change('scenePick',scene);
+       for(const branch of [...$('branch').options].map(o=>o.value)){
+         change('branch',branch);const total=Math.round(Number($('scrub').max)/1.6),ctx=`${width}x${height} ${scene}/${branch}`;
+         for(let i=0;i<total;i++)for(const fraction of [.1,.5,.9])sample(ctx+' step '+i,i*1.6+fraction*1.6);
+         layout(ctx);
+       }
+     }
+     change('scenePick','access');$('present').click();layout(width+' presentation');$('present').click();
+     if(width<=900){$('panel').click();layout(width+' details drawer');check(w.getComputedStyle($('right')).display!=='none',width+' drawer hidden');$('closeDetails').click();}
+     report.textContent=`Running… ${width}×${height} complete; ${checks} checks; ${failures.length} failures`;
+   }
+ }catch(e){failures.push(e.stack||String(e))}
+ failures.push(...errors);report.textContent=`${failures.length?'FAIL':'PASS'}: ${checks} checks; ${samples} timeline samples\nMoving packets: ${visibleLabels}; HUD-only: ${hudOnly}\nFailures: ${failures.length}\n${failures.join('\n')}`;
+};f.src='../index.html';
+</script></html>

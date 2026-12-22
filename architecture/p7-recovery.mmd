@@ -1,0 +1,49 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Disaster recovery | Recovery objectives are proposed and unmeasured. Production holds until isolated drills prove integrity and elapsed time.
+  subgraph L0["Availability · managed synchronous replication"]
+    direction LR
+    N0_0["MySQL primary<br/>Active writer<br/>IMPLEMENTED"]:::I
+    N0_1["Standby<br/>Other AZ • no reads<br/>IMPLEMENTED"]:::I
+    N0_2["Same DB endpoint<br/>Reconnect after DNS change<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"Sync"| N0_1 -->|"Failover"| N0_2
+  end
+  subgraph L1["Native recovery · separate operator permissions"]
+    direction LR
+    N1_0["RDS automated<br/>7 days • transaction logs<br/>IMPLEMENTED"]:::I
+    N1_1["PITR operator<br/>Private new DB<br/>PROPOSED"]:::P
+    N1_2["PITR target<br/>RPO 15 min • RTO 2 h<br/>PROPOSED"]:::P
+    N1_0 -->|"Select"| N1_1 -->|"Restore"| N1_2
+  end
+  subgraph L2["Vault recovery · MySQL only"]
+    direction LR
+    N2_0["AWS Backup vault<br/>08:00 UTC • 35 days<br/>IMPLEMENTED"]:::I
+    N2_1["Vault restore role<br/>DB snapshot only<br/>IMPLEMENTED"]:::I
+    N2_2["Fallback target<br/>RPO 30 h • RTO 4 h<br/>PROPOSED"]:::P
+    N2_0 -->|"Snapshot"| N2_1 -->|"Restore"| N2_2
+  end
+  subgraph L3["Native cache recovery"]
+    direction LR
+    N3_0["Redis snapshots<br/>7 days • automated<br/>IMPLEMENTED"]:::I
+    N3_1["Cache operator<br/>Validate TLS and ACL<br/>PROPOSED"]:::P
+    N3_2["New cache group<br/>RPO 30 h • RTO 1 h<br/>PROPOSED"]:::P
+    N3_0 -->|"Select"| N3_1 -->|"Restore"| N3_2
+  end
+  subgraph L4["Protection · disabled or deferred"]
+    direction LR
+    N4_0["Governance lock<br/>Default off<br/>OPTIONAL"]:::O
+    N4_1["AWS Backup vault<br/>Shared data key<br/>IMPLEMENTED"]:::I
+    N4_2["Independent copy<br/>Region and key undecided<br/>FUTURE"]:::F
+    N4_0 -->|"Protect"| N4_1 -->|"Deferred"| N4_2
+  end
+  subgraph L5["Detection · metadata only"]
+    direction LR
+    N5_0["EventBridge<br/>Every 5 minutes<br/>IMPLEMENTED"]:::I
+    N5_1["Freshness Lambda<br/>PITR and two snapshots<br/>IMPLEMENTED"]:::I
+    N5_2["CloudWatch<br/>Alarm to operations SNS<br/>IMPLEMENTED"]:::I
+    N5_0 -->|"Invoke"| N5_1 -->|"Metrics"| N5_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

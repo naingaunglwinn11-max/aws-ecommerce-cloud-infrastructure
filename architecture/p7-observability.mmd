@@ -1,0 +1,56 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Observability and FinOps | Measure the full customer path separately from target readiness. Use synthetic data and no payment side effects.
+  subgraph L0["Baseline · infrastructure"]
+    direction LR
+    N0_0["Service metrics<br/>ALB, fleet, DB and cache<br/>IMPLEMENTED"]:::I
+    N0_1["CloudWatch alarms<br/>Regional and edge<br/>IMPLEMENTED"]:::I
+    N0_2["SNS topics<br/>Confirm recipients<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"Evaluate"| N0_1 -->|"Notify"| N0_2
+  end
+  subgraph L1["Baseline · network audit"]
+    direction LR
+    N1_0["VPC Flow Logs<br/>Network metadata<br/>IMPLEMENTED"]:::I
+    N1_1["CloudWatch Logs<br/>30 days<br/>IMPLEMENTED"]:::I
+    N1_2["Operations<br/>Correlate alarm times<br/>PROPOSED"]:::P
+    N1_0 -->|"Deliver"| N1_1 -->|"Review"| N1_2
+  end
+  subgraph L2["Proposed · app instrumentation"]
+    direction LR
+    N2_0["ADOT agent<br/>Instrument app process<br/>PROPOSED"]:::P
+    N2_1["CloudWatch agent<br/>Local collector on EC2<br/>PROPOSED"]:::P
+    N2_2["Application Signals<br/>Latency, errors and SLOs<br/>PROPOSED"]:::P
+    N2_0 -->|"OTLP"| N2_1 -->|"Export"| N2_2
+  end
+  subgraph L3["Proposed · outside-in checks"]
+    direction LR
+    N3_0["Synthetics<br/>Read-only journey<br/>PROPOSED"]:::P
+    N3_1["CloudFront + WAF<br/>Actual viewer route<br/>IMPLEMENTED"]:::I
+    N3_2["VPC Origin<br/>Private origin path<br/>IMPLEMENTED"]:::I
+    N3_0 -->|"HTTPS"| N3_1 -->|"Dynamic"| N3_2
+  end
+  subgraph L4["Proposed · canary results"]
+    direction LR
+    N4_0["Synthetics<br/>Success and latency<br/>PROPOSED"]:::P
+    N4_1["Canary alarms<br/>Separate failure signal<br/>PROPOSED"]:::P
+    N4_2["SNS topics<br/>Review publish policy<br/>IMPLEMENTED"]:::I
+    N4_0 -->|"Metrics"| N4_1 -->|"Notify"| N4_2
+  end
+  subgraph L5["Proposed · cost thresholds"]
+    direction LR
+    N5_0["Billing data<br/>Account and cost tags<br/>PROPOSED"]:::P
+    N5_1["AWS Budgets<br/>Actual and forecast<br/>PROPOSED"]:::P
+    N5_2["FinOps owner<br/>Threshold review<br/>PROPOSED"]:::P
+    N5_0 -->|"Forecast"| N5_1 -->|"Alert"| N5_2
+  end
+  subgraph L6["Proposed · unusual spend"]
+    direction LR
+    N6_0["Billing data<br/>Delayed observations<br/>PROPOSED"]:::P
+    N6_1["Cost Anomaly Detection<br/>Impact threshold<br/>PROPOSED"]:::P
+    N6_2["FinOps owner<br/>Investigate drivers<br/>PROPOSED"]:::P
+    N6_0 -->|"Analyse"| N6_1 -->|"Alert"| N6_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

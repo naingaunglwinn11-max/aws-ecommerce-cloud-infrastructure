@@ -1,0 +1,63 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Master system architecture | The primary serves all database traffic. The standby has no client route. AZ placement is illustrative.
+  subgraph L0["Global edge"]
+    direction LR
+    N0_0["Storefront<br/>Browser or mobile<br/>PROPOSED"]:::P
+    N0_1["CloudFront<br/>WAF inspects both paths<br/>IMPLEMENTED"]:::I
+    N0_2["Private assets<br/>Versioned objects<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"HTTPS"| N0_1 -->|"OAC signs"| N0_2
+  end
+  subgraph L1["AWS Region · dynamic requests"]
+    direction LR
+    N1_0["CloudFront<br/>Dynamic caching disabled<br/>IMPLEMENTED"]:::I
+    N1_1["VPC Origin<br/>HTTPS 443 to private ALB<br/>IMPLEMENTED"]:::I
+    N1_2["Internal ALB<br/>Host and header gate<br/>IMPLEMENTED"]:::I
+    N1_0 -->|"VPC origin"| N1_1 -->|"TLS 1.2"| N1_2
+  end
+  subgraph L2["VPC · private application pair"]
+    direction LR
+    N2_0["Internal ALB<br/>Default response 403<br/>IMPLEMENTED"]:::I
+    N2_1["EC2 fleet<br/>ASG min 2 • max 4<br/>IMPLEMENTED"]:::I
+    N2_2["Redis group<br/>IAM user • default disabled<br/>IMPLEMENTED"]:::I
+    N2_0 -->|"HTTP 80"| N2_1 -->|"TLS 6379"| N2_2
+  end
+  subgraph L3["VPC · isolated data pair · one Multi-AZ DB instance"]
+    direction LR
+    N3_0["EC2 fleet<br/>One RDS endpoint<br/>IMPLEMENTED"]:::I
+    N3_1["MySQL primary<br/>Writer • one AZ<br/>IMPLEMENTED"]:::I
+    N3_2["MySQL standby<br/>Other AZ • no client reads<br/>IMPLEMENTED"]:::I
+    N3_0 -->|"TLS 3306"| N3_1 -->|"Sync replica"| N3_2
+  end
+  subgraph L4["Proposed checkout extension · see 04"]
+    direction LR
+    N4_0["Order API<br/>Via Cognito and RDS Proxy<br/>PROPOSED"]:::P
+    N4_1["Order and outbox<br/>One MySQL transaction<br/>PROPOSED"]:::P
+    N4_2["Order bus<br/>Lambda to EventBridge<br/>PROPOSED"]:::P
+    N4_0 -->|"Commit"| N4_1 -->|"Publish"| N4_2
+  end
+  subgraph L5["Operations · see 06 and 08"]
+    direction LR
+    N5_0["Freshness check<br/>Three recovery signals<br/>IMPLEMENTED"]:::I
+    N5_1["CloudWatch<br/>Alarms and logs<br/>IMPLEMENTED"]:::I
+    N5_2["Operations topics<br/>Delivery unverified<br/>IMPLEMENTED"]:::I
+    N5_0 -->|"Metrics"| N5_1 -->|"Alerts"| N5_2
+  end
+  subgraph L6["Release gates · see 07 and 09"]
+    direction LR
+    N6_0["CodePipeline<br/>Manual approval stage<br/>PROPOSED"]:::P
+    N6_1["Reviewed AMI<br/>ASG refresh via IaC<br/>PROPOSED"]:::P
+    N6_2["Application Signals<br/>Errors and latency<br/>PROPOSED"]:::P
+    N6_0 -->|"Promote"| N6_1 -->|"SLO gate"| N6_2
+  end
+  subgraph L7["FinOps · see 06 for both independent cost controls"]
+    direction LR
+    N7_0["Billing data<br/>Tag by environment<br/>PROPOSED"]:::P
+    N7_1["AWS Budgets<br/>Forecast and actual<br/>PROPOSED"]:::P
+    N7_2["FinOps owner<br/>Decide and record action<br/>PROPOSED"]:::P
+    N7_0 -->|"Thresholds"| N7_1 -->|"Notify"| N7_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42

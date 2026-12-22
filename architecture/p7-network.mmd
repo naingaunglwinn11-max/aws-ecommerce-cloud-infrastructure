@@ -1,0 +1,49 @@
+flowchart TB
+  %% P7 • Production HOLD • repeated nodes are references to the same capability
+  %% Network and trust boundaries | Two AZs selected at runtime. The public subnets do not host the load balancer. NAT defaults off.
+  subgraph L0["AWS Region · VPC 10.20.0.0/16"]
+    direction LR
+    N0_0["Public subnets<br/>10.20.1.0/24 • 10.20.2.0/24<br/>IMPLEMENTED"]:::I
+    N0_1["Public routes<br/>Only public route tables<br/>IMPLEMENTED"]:::I
+    N0_2["Internet gateway<br/>Attached for VPC Origin<br/>IMPLEMENTED"]:::I
+    N0_0 -->|"Default"| N0_1 -->|"0.0.0.0/0"| N0_2
+  end
+  subgraph L1["Ingress · private tier across both AZs"]
+    direction LR
+    N1_0["VPC Origin<br/>Managed ENI path<br/>IMPLEMENTED"]:::I
+    N1_1["Internal ALB<br/>10.20.11.0/24 • 10.20.12.0/24<br/>IMPLEMENTED"]:::I
+    N1_2["App security group<br/>Private targets in both AZs<br/>IMPLEMENTED"]:::I
+    N1_0 -->|"HTTPS 443"| N1_1 -->|"HTTP 80"| N1_2
+  end
+  subgraph L2["Application subnets · endpoint path"]
+    direction LR
+    N2_0["App security group<br/>No blanket HTTPS egress<br/>IMPLEMENTED"]:::I
+    N2_1["Endpoint group<br/>Private DNS • two AZs<br/>IMPLEMENTED"]:::I
+    N2_2["Private AWS APIs<br/>SSM, Messages, Secrets Manager<br/>IMPLEMENTED"]:::I
+    N2_0 -->|"TCP 443"| N2_1 -->|"Interface"| N2_2
+  end
+  subgraph L3["Application route tables only"]
+    direction LR
+    N3_0["App routes<br/>No default NAT path<br/>IMPLEMENTED"]:::I
+    N3_1["S3 gateway<br/>Route association only<br/>IMPLEMENTED"]:::I
+    N3_2["Amazon S3<br/>No direct app permission<br/>IMPLEMENTED"]:::I
+    N3_0 -->|"Prefix"| N3_1 -->|"Route only"| N3_2
+  end
+  subgraph L4["Isolated data · 10.20.21.0/24 and 10.20.22.0/24"]
+    direction LR
+    N4_0["App security group<br/>Approved client identity<br/>IMPLEMENTED"]:::I
+    N4_1["Database group<br/>Isolated subnet group<br/>IMPLEMENTED"]:::I
+    N4_2["MySQL endpoint<br/>One current writer<br/>IMPLEMENTED"]:::I
+    N4_0 -->|"TCP 3306"| N4_1 -->|"IAM + TLS"| N4_2
+  end
+  subgraph L5["Cache · no direct public routes"]
+    direction LR
+    N5_0["App security group<br/>Approved client identity<br/>IMPLEMENTED"]:::I
+    N5_1["Cache group<br/>Peer traffic separately<br/>IMPLEMENTED"]:::I
+    N5_2["Redis endpoints<br/>Primary and reader<br/>IMPLEMENTED"]:::I
+    N5_0 -->|"TCP 6379"| N5_1 -->|"IAM + TLS"| N5_2
+  end
+  classDef I fill:#ffffff,stroke:#066555,stroke-width:2px,color:#152b42
+  classDef P fill:#ffffff,stroke:#245caa,stroke-width:2px,color:#152b42
+  classDef O fill:#ffffff,stroke:#964507,stroke-width:2px,color:#152b42
+  classDef F fill:#ffffff,stroke:#70439b,stroke-width:2px,color:#152b42
