@@ -4,7 +4,7 @@
 
 Myanmar E-Mart is a three-tier, single-region, Multi-AZ e-commerce reference design. It brings together private application delivery, infrastructure as code, data integrity, security governance and failure recovery in one engineering portfolio.
 
-![Myanmar E-Mart engineering portfolio — actual architecture diagrams](assets/portfolio/emart-hero.png)
+[![Myanmar E-Mart engineering portfolio — edge and private delivery architecture excerpt](assets/portfolio/emart-hero.png)](architecture/system-architecture.svg)
 
 **AWS · Terraform · Python · SQLite · JavaScript**
 
@@ -30,7 +30,7 @@ Counts describe source and local evidence, not provisioned AWS resources.
 
 ### Private by design
 
-![Network and delivery architecture — source design](assets/portfolio/secure-delivery.png)
+[![Application delivery architecture — source design](assets/portfolio/secure-delivery.png)](architecture/p7-delivery.svg)
 
 Route 53 resolves the viewer endpoint. CloudFront and WAF provide the edge controls; dynamic traffic uses a VPC Origin and internal ALB. The private EC2 fleet and isolated data services have distinct security boundaries. S3 static assets use Origin Access Control.
 
@@ -38,7 +38,7 @@ Route 53 resolves the viewer endpoint. CloudFront and WAF provide the edge contr
 
 ### Protect the transaction
 
-![Order processing and governance architecture](assets/portfolio/order-integrity.png)
+[![Order processing architecture — proposed integration](assets/portfolio/order-integrity.png)](architecture/p7-orders.svg)
 
 The proposed event-driven design separates the atomic order/outbox commit from event delivery and workflow execution. The local reference exercises duplicate requests, inventory compensation and uncertain payment outcomes. Real payment, broker and notification integrations remain unverified.
 
@@ -46,7 +46,7 @@ The proposed event-driven design separates the atomic order/outbox commit from e
 
 ### Design for failure
 
-![Recovery and observability architecture](assets/portfolio/resilience-operations.png)
+[![Disaster recovery architecture — source and target design](assets/portfolio/resilience-operations.png)](architecture/p7-recovery.svg)
 
 The target design combines an Auto Scaling fleet, one Multi-AZ MySQL writer endpoint, rebuildable Redis, backup paths and independent operational monitoring. A standby is not a read replica, and availability does not replace recovery from logical corruption. Local fault and restore exercises are not evidence of AWS failover or measured recovery times.
 
@@ -70,7 +70,7 @@ The diagram's “implemented” labels refer to Terraform or local source, not a
 
 ## Interactive demonstration
 
-[![Order publication — genuine local synthetic simulator frame](assets/portfolio/workflow-preview.png)](simulator/README.md)
+[![Order publication — cropped genuine local synthetic simulator frame](assets/portfolio/workflow-preview.png)](simulator/README.md)
 
 The image above captures the earlier local simulator; the public source uses original neutral service symbols. The simulator is a supplementary engineering demonstration. It exposes request/response paths, order processing, failures, scaling and recovery through selectable synthetic scenarios, not live cloud telemetry. Run the demonstration locally using the instructions below.
 
