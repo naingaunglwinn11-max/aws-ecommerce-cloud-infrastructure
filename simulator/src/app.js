@@ -170,22 +170,46 @@ function syncPanel() {
     $('presentScene').hidden = true; $('presentBranch').hidden = true;
 }
 const full = $('fullscreen');
-function syncFull() { const active = !!document.fullscreenElement; full.setAttribute('aria-pressed', String(active)); full.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen'); full.title = active ? 'Exit fullscreen' : 'Enter fullscreen'; }
-full.onclick = async () => { try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
-    else throw Error('Fullscreen unavailable');
-} catch { $('stepAnnouncement').textContent = 'Fullscreen is unavailable in this browser context. Presentation mode remains available.'; } };
+let expanded = false, previousPresentation = false;
+function syncFull() {
+    const native = !!document.fullscreenElement, active = native || expanded;
+    full.setAttribute('aria-pressed', String(active));
+    const label = expanded ? 'Exit expanded view' : native ? 'Exit fullscreen' : 'Enter fullscreen (expanded view if unavailable)';
+    full.setAttribute('aria-label', label); full.title = label;
+    full.dataset.mode = expanded ? 'expanded' : native ? 'native' : 'normal';
+}
+function exitExpanded() {
+    expanded = false; document.body.classList.remove('expanded-view');
+    document.body.classList.toggle('presentation', previousPresentation); syncPanel(); syncFull();
+}
+full.onclick = async () => {
+    if (expanded) { exitExpanded(); return; }
+    if (document.fullscreenElement) {
+        try { await document.exitFullscreen(); } catch { $('stepAnnouncement').textContent = 'Use Escape to exit native fullscreen.'; }
+        return;
+    }
+    try {
+        if (!document.documentElement.requestFullscreen) throw Error('Fullscreen unavailable');
+        await document.documentElement.requestFullscreen();
+        if (!document.fullscreenElement) throw Error('Fullscreen unavailable');
+    } catch {
+        previousPresentation = document.body.classList.contains('presentation');
+        expanded = true; closeDetails(false); document.body.classList.add('presentation','expanded-view');
+        $('stepAnnouncement').textContent = 'Native fullscreen is unavailable. Expanded presentation view is active; use the fullscreen button or Escape to exit.';
+        syncPanel(); syncFull();
+    }
+};
 document.addEventListener('fullscreenchange', syncFull); syncFull();
 function closeDetails(restore=true) { right.hidden=true; document.body.classList.remove('show-details'); syncPanel(); if(restore) (inspectorReturn.isConnected ? inspectorReturn : panel).focus(); }
 function positionInspector(){const top=document.querySelector('.stage-bar').getBoundingClientRect().bottom-document.querySelector('main').getBoundingClientRect().top+6;right.style.top=top+'px';}
 new ResizeObserver(()=>{if(!right.hidden)positionInspector();}).observe(document.querySelector('.stage-bar'));
 function openDetails(trigger=panel) { inspectorReturn=trigger; positionInspector(); right.hidden=false; document.body.classList.add('show-details'); syncPanel(); $('closeDetails').focus(); }
 $('closeDetails').onclick = () => closeDetails();
-$('present').onclick = () => { closeDetails(false); document.body.classList.toggle('presentation'); syncPanel(); $('present').focus(); };
+$('present').onclick = () => { if(expanded){exitExpanded();$('present').focus();return;} closeDetails(false); document.body.classList.toggle('presentation'); syncPanel(); $('present').focus(); };
 panel.onclick = () => { if(right.hidden) openDetails(); else closeDetails(); };
 document.addEventListener('keydown', e => { if(e.key !== 'Escape') return;
     if(!right.hidden){e.preventDefault();closeDetails();return;}
+    if(expanded){e.preventDefault();exitExpanded();full.focus();return;}
     if(document.body.classList.contains('presentation')&&!document.fullscreenElement){document.body.classList.remove('presentation');syncPanel();$('present').focus();}
 });
 syncPanel();

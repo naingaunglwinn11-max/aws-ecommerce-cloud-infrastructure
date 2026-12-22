@@ -2307,3 +2307,33 @@ button,select{background:#2c3033;border-color:#535a5e}.primary{background:#9be4d
 .recording .record-title strong{font-size:clamp(17px,2.0vw,32px);letter-spacing:-.025em}.recording.clean-capture #recordBar{padding:13px 24px}.recording.clean-capture .record-title span{font-size:12px;letter-spacing:.07em}.recording .trace-hud{background:#252729}.recording #viewport{background:#202223;background-image:none}
 @media(max-width:900px){.film-caption{gap:10px;padding:8px 12px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.film-context{padding-left:10px}.film-action-top{gap:5px}.film-caption p{margin-top:4px}.recording.clean-capture #recordBar{padding:8px 12px}}
 @media(max-width:540px){.film-caption{grid-template-columns:1fr;gap:7px}.film-context{border-left:0;border-top:1px solid #505454;padding:5px 0 0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}.film-context p{font-size:11px;flex:1 1 140px;margin:0}.film-context small{margin:0}.film-context>span{font-size:9px}.film-action-top strong{font-size:15px}.film-caption p{font-size:12px}}
+
+
+/* Public visitor polish: readable navigation and a compact mobile toolbar. */
+.repo-link {color:var(--cyan);text-decoration:none;font-size:11px;letter-spacing:0;}
+.repo-link:hover {text-decoration:underline;}
+.repo-link:focus-visible {outline:2px solid var(--cyan);outline-offset:3px;}
+.expanded-view #fullscreen {border-color:var(--cyan);}
+@media (max-width:640px) {
+  header {padding:5px 8px;gap:4px;min-height:0;}
+  .brand {flex:1 1 125px;gap:5px;}
+  .brand .logo {width:27px;height:27px;}
+  .brand strong {font-size:13px;}
+  .repo-link {font-size:10px;}
+  .header-actions {flex:1 1 170px;gap:4px;}
+  .header-actions button {font-size:11px;padding:4px 7px;min-height:27px;}
+  .disclosure {font-size:8px;line-height:1.15;padding:2px 4px;flex-basis:100%;}
+  .disclosure br {display:none;}
+  .stage-bar,.presentation .stage-bar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 6px;padding:5px 8px;}
+  .stage-bar>div.canvas-selectors {display:contents;}
+  .selector {gap:2px;}
+  .selector:last-child {grid-column:auto;}
+  #scenePick,#branch,#focusPick {min-height:29px;padding:4px 6px;}
+  .stage-bar .tools {grid-column:auto;width:auto;margin:0;gap:3px;justify-content:flex-end;align-self:end;}
+  .tools button {padding:3px 4px;min-height:28px;}
+  .tools #zoomLabel {font-size:10px;}
+  .tour-bar,.presentation .tour-bar {padding:3px 8px;gap:4px;}
+  .presentation-caption {padding:5px 8px;min-height:30px;}
+  footer {padding:5px 8px;gap:4px 6px;}
+  .recording .stage-bar {display:none!important;}
+}
