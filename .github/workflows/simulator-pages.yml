@@ -1,0 +1,55 @@
+name: Publish interactive simulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'simulator/index.html'
+      - 'simulator/src/**'
+      - 'simulator/styles/**'
+      - 'simulator/assets/service-symbols/**'
+      - '.github/workflows/simulator-pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: simulator-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage verified simulator runtime only
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import hashlib, json, shutil
+          from pathlib import Path
+          expected = {'simulator/assets/service-symbols/AWS-Backup.svg': 'aa04d61a670737f791c747ad28725c3bf8a66f66cf733b2edc5e18e4e2428517', 'simulator/assets/service-symbols/AWS-Budgets.svg': '6b275cc20d4f3249160c0a883a332e5ab8dd31a606895de35559a8c8ee8209fb', 'simulator/assets/service-symbols/AWS-CloudTrail.svg': 'da3cf1d4a7941fa47ac0491591dcc7e5dfc7542306607c8fba7ef141f9d27989', 'simulator/assets/service-symbols/AWS-CodeBuild.svg': 'f309ed2e4b750d9cbfa8d8570287e9338756c69bfcbc9c5b3fac14a548f00aef', 'simulator/assets/service-symbols/AWS-CodePipeline.svg': '7558f1e04127b1926ba7705ab92fb0ff2dafeb364329ecdaf294a16d1de97e55', 'simulator/assets/service-symbols/AWS-Config.svg': 'ab4b2f4eb2847001abc54cfa058cb381c0d60caf188b1a71b1dd94ae26d923e4', 'simulator/assets/service-symbols/AWS-Cost-Explorer.svg': '14c1532d91da3b756151b3b4a9e4b3a1dbdc606f187a9081e22138b709c6ef3d', 'simulator/assets/service-symbols/AWS-Key-Management-Service.svg': '4092fddf53bab094b8feac33e4c3923a514f638ba4fcdcc36fb85f2b8a1c7bbd', 'simulator/assets/service-symbols/AWS-Lambda.svg': '69f11996aa7ad33b97fe09a409e4a18d76e61c4389193bacc7964ecbc46bf1d5', 'simulator/assets/service-symbols/AWS-Security-Hub.svg': 'ad7a90dba5edc14b154df70a876cb3b31eb0db62073e1a5b0f3e9dbcabb5c0cd', 'simulator/assets/service-symbols/AWS-Step-Functions.svg': '31da92824c7aa99e02433b574bf36147ec8999b897c439849fb8dc7f5994eea5', 'simulator/assets/service-symbols/Amazon-CloudFront.svg': 'c66e8a5e95e19de119a1cab492145bfbca1f8a235ec166d5a81d6f367634ba11', 'simulator/assets/service-symbols/Amazon-CloudWatch.svg': '0ef0fd83e7c29a5b8ec2d7897fbbed0d40fdc2efbe1bce295c86a7fecff53941', 'simulator/assets/service-symbols/Amazon-Cognito.svg': 'bab59fa2712f69be61fc2b0f071a834f2bc346c30ea611806183abb8376cf32b', 'simulator/assets/service-symbols/Amazon-EC2-Auto-Scaling.svg': '90e5e8138f0aee09598834b6662f0aa34c184a0bfa22ba35b339dce65aae591d', 'simulator/assets/service-symbols/Amazon-EC2-Image-Builder.svg': '4e82bed15015a0e02a02775ed208bddf7be8eba63f376a98ad74aa754be03f7c', 'simulator/assets/service-symbols/Amazon-EC2.svg': 'cfa26866a9241bd582e3a02c2f0b5f13f6f867710a77ac45cbb886d8e8d0278f', 'simulator/assets/service-symbols/Amazon-ElastiCache.svg': '426e8a3d83c5d71129949302a54ce7122be66b1484f663b3df944ca5236c3fcd', 'simulator/assets/service-symbols/Amazon-EventBridge.svg': '062fd8a4b3c98057b77aba10cba4763f698dc2ecb0c3de6052be52a2c1d3b8b7', 'simulator/assets/service-symbols/Amazon-GuardDuty.svg': '2bdfe606673ee0516acb42217a7a2b0bed3b424ee14647b0c5137f739a5e0470', 'simulator/assets/service-symbols/Amazon-Inspector.svg': 'd3a08f3d9c7e9ec02768760fb0e8229af1281fa49d79e0e4bd0bd3468323b38c', 'simulator/assets/service-symbols/Amazon-RDS.svg': '2a4e0c7c0f48b7924d5057f7a3c52c051c15146d75e69410d072405fa8172c28', 'simulator/assets/service-symbols/Amazon-Route-53.svg': '87cbcbd1f5e94d8bb2472f8e66d3958421e95a9c60ce0e667f5f80dafa0912a2', 'simulator/assets/service-symbols/Amazon-Simple-Email-Service.svg': 'd18d80a9172c26ab4a19e09b4170f1dbf507f126745555f6b08bfa89e51d49a4', 'simulator/assets/service-symbols/Amazon-Simple-Notification-Service.svg': '90cea7d9e7c56d4c442c7494d72324de1be234c22a837617156184aa74d4c4dd', 'simulator/assets/service-symbols/Amazon-Simple-Queue-Service.svg': '755be93fbd4a1ff09ea17ffc06ab00b79ac6d1d42d8f743187182bf736f7d244', 'simulator/assets/service-symbols/Amazon-Simple-Storage-Service.svg': '15f753abc85b3ed9b90e630283d1fd34cfe62a4ab517501eab155eee48cd2d22', 'simulator/assets/service-symbols/Elastic-Load-Balancing.svg': '4d955ed54161a7dffcaf3a23b9ef73b1a35ae480c104f0308c1a4d0256d24f11', 'simulator/index.html': 'a9e5a11aa19417ac58a3086cbf928260b21910e76f95a9e07df218f2b534f8b8', 'simulator/src/app.js': 'f94e8cbc3fcb3068456848aee681e0212911e7496c67d73242a8aaaab24227ef', 'simulator/src/camera.js': 'fc309262fc52851a16c6a80c400546ef01e4149dd95f33f19825a52bc2bcb0f9', 'simulator/src/engine.js': '19ab39c1cb2de1b25445cae2ea10956724c5902bbceeb61a290bc4d6fd678ea2', 'simulator/src/extended.js': 'badefe38e2c8b830a7951e4b12501491bf925d4defd6dcf5a09d97bd6add5f6e', 'simulator/src/fleet.js': 'f713c14e5eae13d5364e26d036dd51355f16ea7c9bf8972c93e5ef47a53e2a7a', 'simulator/src/focus.js': '9d5e906a270fad6b45246e6beb06dc9a49f1612ca8d921c57238dc0f0342f4b7', 'simulator/src/graph.js': '34ab650627a4aa08b794eebf992f33c764bfdd5245ef414e26302d861e015fb7', 'simulator/src/icons.js': 'ea24e746444f5d21bb2b7c570f8b7187c3e240fe03d825692054cf1f65563aec', 'simulator/src/layout.js': 'c3a9e1da4c183c5ad5f4cad6f92e0d366e6f86d73c09a98e924c29d044a8384d', 'simulator/src/message.js': '472a06dd0da0d64e7d2aa2d92b89e5dd341883e84025b89a4847fc31179b3d5b', 'simulator/src/network-view.js': '1f5167256ad46d2be42f58b9d2f29154364023e4865dffd70fb8b1378ba614f5', 'simulator/src/order-relations.js': '5f1a71fa0847bbd35348751dafaac82fbaf0fbe8bb00631d88a920a4bd9820cf', 'simulator/src/pacing.js': '021c8eac09a218aad3a4d58cfc6c3447c64b55e9c689331c4a4e78dd14904f4e', 'simulator/src/presentation.js': 'a593f173c8e8a81bdc2bd4ab54a656b55e2109fbda0c4f71e8a0657a1cf837dd', 'simulator/src/scenarios.js': 'da73b1f13ce8ed0215b9282fd0f10ab5bce312250fbc5a119cddf1794727762f', 'simulator/src/state.js': 'f7c7e0369098bbbefb0591b9fe086214dd0f3273417826c59c87c1b08e9b8d42', 'simulator/src/tour.js': '177d689a4d351256d5e16a5921c3a3c3f331e0e4dc1874be6e24a91030b30478', 'simulator/src/visual.js': '9aa7f84e6b127f5c7fde0f7bbfbd853b0edbb1202d36a9d16b64c0f0129884f8', 'simulator/styles/main.css': 'a7f3919aa2eaaaad48cb7de241e5c2a9b97f7b5ef55a045c018a5631ee14664c'}
+          out = Path('_pages_runtime')
+          out.mkdir(exist_ok=False)
+          for name, digest in expected.items():
+              src = Path(name)
+              assert src.is_file() and not any(p.is_symlink() for p in [src, *src.parents]), name
+              assert hashlib.sha256(src.read_bytes()).hexdigest() == digest, name
+              dest = out / src.relative_to('simulator')
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(src, dest)
+          (out / '.nojekyll').touch()
+          print('Verified simulator runtime files:', len(expected))
+          PYCODE
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _pages_runtime
+      - uses: actions/deploy-pages@v4
+        id: deployment
