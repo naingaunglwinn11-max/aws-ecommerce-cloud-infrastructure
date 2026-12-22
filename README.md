@@ -12,6 +12,8 @@ Myanmar E-Mart is a three-tier, single-region, Multi-AZ e-commerce reference des
 
 [Quick start](docs/QUICKSTART.md) · [Architecture gallery](architecture/README.md) · [Engineering case study](docs/engineering.md) · [Validation and release status](docs/VALIDATION.md) · [Interactive demonstration](simulator/README.md)
 
+**[Launch Interactive Simulator ↗](https://naingaunglwinn11-max.github.io/aws-ecommerce-cloud-infrastructure/)** — runs in your browser; no installation or AWS account required.
+
 ## Project overview
 
 The engineering challenge is to expose a storefront without exposing its application fleet or authoritative data directly, absorb demand changes, and preserve order integrity when requests, events or payment outcomes are uncertain. This portfolio documents the infrastructure source, design trade-offs and offline verification used to investigate those problems.
